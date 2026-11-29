@@ -224,7 +224,41 @@ object MegaUtils {
     .map { it.key }
     .toSet()
 
+  /**
+   * The Megas of a Pokémon whose gender decides the Mega, a Mega Stone being shared: the Pokémon each comes from, and the
+   * stone. [MEGA_STONE_TO_POKEMON] has the one Mega the stone gives whatever the gender (e.g. meowstic-mega)
+   */
+  private val GENDERED_MEGAS = mapOf(
+    // Meowstic is male when its gender isn't written
+    PokemonName("meowstic-m-mega") to (PokemonName("meowstic") to MEOWSTICITE),
+    PokemonName("meowstic-f-mega") to (PokemonName("meowstic-f") to MEOWSTICITE),
+  )
+
   fun getMegaPokemon(item: ItemName?) = MEGA_STONE_TO_POKEMON[item?.normalized]
+
+  /** The Mega Stones that turn a Pokémon into this exact Mega (e.g. charizardite-y for charizard-mega-y, not x) */
+  fun getMegaStonesOf(mega: PokemonName): Set<ItemName> {
+    GENDERED_MEGAS[mega.normalized]?.let { (_, stone) -> return setOf(stone) }
+    return MEGA_STONE_TO_POKEMON.entries
+      .asSequence()
+      .filter { it.value.matches(mega) }
+      .map { it.key }
+      .toSet()
+  }
+
+  /** The Pokémon a Mega Evolves from, keeping the gender that decides it (meowstic-f for meowstic-f-mega) */
+  fun getPokemonOfMega(mega: PokemonName): PokemonName =
+    GENDERED_MEGAS[mega.normalized]?.first ?: mega.baseNormalized
+
+  /**
+   * Whether this Pokémon holding this item Mega Evolves into this exact Mega: its Mega Stone (Charizardite Y for
+   * Charizard-Mega-Y, not X), and its gender when it decides the Mega (Meowstic-F for Meowstic-F-Mega)
+   */
+  fun PokemonName.megaEvolvesInto(item: ItemName?, mega: PokemonName): Boolean {
+    if (item == null || item.normalized !in getMegaStonesOf(mega)) return false
+    val genderedBase = GENDERED_MEGAS[mega.normalized]?.first ?: return baseMatches(mega)
+    return normalized.value.removeSuffix("-m") == genderedBase.value
+  }
 
   val ItemName.isMegaStone: Boolean get() = normalized in MEGA_STONES
 

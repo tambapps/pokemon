@@ -6,6 +6,7 @@ import com.tambapps.pokemon.util.MegaUtils.canMega
 import com.tambapps.pokemon.util.MegaUtils.getMegaPokemons
 import com.tambapps.pokemon.util.MegaUtils.getMegaStones
 import com.tambapps.pokemon.util.MegaUtils.isMegaStone
+import com.tambapps.pokemon.util.MegaUtils.megaEvolvesInto
 import com.tambapps.pokemon.util.MegaUtils.toMega
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -150,5 +151,47 @@ class MegaUtilsTest {
   fun testCanMega_false() {
     assertFalse(PokemonName("arceus").canMega)
     assertFalse(PokemonName("pikachu").canMega)
+  }
+
+  @Test
+  fun testGetMegaStonesOf_exactMega() {
+    assertEquals(setOf(ItemName("charizardite-y")), MegaUtils.getMegaStonesOf(PokemonName("charizard-mega-y")))
+    assertEquals(setOf(ItemName("floettite")), MegaUtils.getMegaStonesOf(PokemonName("floette-mega")))
+    assertEquals(emptySet(), MegaUtils.getMegaStonesOf(PokemonName("charizard")))
+  }
+
+  // the legal Pokémon list names Meowstic's Megas by gender, sharing Meowsticite
+  @Test
+  fun testGetMegaStonesOf_genderedMeowstic() {
+    assertEquals(setOf(MegaUtils.MEOWSTICITE), MegaUtils.getMegaStonesOf(PokemonName("meowstic-m-mega")))
+    assertEquals(setOf(MegaUtils.MEOWSTICITE), MegaUtils.getMegaStonesOf(PokemonName("meowstic-f-mega")))
+  }
+
+  @Test
+  fun testGetPokemonOfMega() {
+    assertEquals(PokemonName("charizard"), MegaUtils.getPokemonOfMega(PokemonName("charizard-mega-y")))
+    assertEquals(PokemonName("floette-eternal"), MegaUtils.getPokemonOfMega(PokemonName("floette-mega")))
+    assertEquals(PokemonName("meowstic-f"), MegaUtils.getPokemonOfMega(PokemonName("meowstic-f-mega")))
+    assertEquals(PokemonName("meowstic"), MegaUtils.getPokemonOfMega(PokemonName("meowstic-m-mega")))
+  }
+
+  @Test
+  fun testMegaEvolvesInto() {
+    assertTrue(PokemonName("charizard").megaEvolvesInto(ItemName("Charizardite Y"), PokemonName("charizard-mega-y")))
+    assertFalse(PokemonName("charizard").megaEvolvesInto(MegaUtils.CHARIZARDITE_X, PokemonName("charizard-mega-y")))
+    assertFalse(PokemonName("charizard").megaEvolvesInto(null, PokemonName("charizard-mega-y")))
+    assertFalse(PokemonName("gengar").megaEvolvesInto(MegaUtils.CHARIZARDITE_Y, PokemonName("charizard-mega-y")))
+    assertTrue(PokemonName("floette-eternal").megaEvolvesInto(MegaUtils.FLOETTITE, PokemonName("floette-mega")))
+  }
+
+  @Test
+  fun testMegaEvolvesInto_meowsticByGender() {
+    val male = PokemonName("meowstic-m-mega")
+    val female = PokemonName("meowstic-f-mega")
+    assertTrue(PokemonName("meowstic").megaEvolvesInto(MegaUtils.MEOWSTICITE, male))
+    assertTrue(PokemonName("Meowstic-M").megaEvolvesInto(MegaUtils.MEOWSTICITE, male))
+    assertFalse(PokemonName("meowstic").megaEvolvesInto(MegaUtils.MEOWSTICITE, female))
+    assertTrue(PokemonName("meowstic-f").megaEvolvesInto(MegaUtils.MEOWSTICITE, female))
+    assertFalse(PokemonName("meowstic-f").megaEvolvesInto(MegaUtils.MEOWSTICITE, male))
   }
 }

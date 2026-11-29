@@ -26,6 +26,15 @@ value class PokemonName(val value: String) {
 
   fun matches(name: PokemonName) = PokemonNormalizer.matches(value, name.value)
 
+  /** The name without its cosmetic form, see [PokemonNormalizer.normalizeIgnoringCosmetics] */
+  val cosmeticNormalized get() = PokemonName(PokemonNormalizer.normalizeIgnoringCosmetics(value))
+
+  /** Whether it is the same Pokémon for a player, see [PokemonNormalizer.cosmeticMatches] */
+  fun cosmeticMatches(name: PokemonName) = PokemonNormalizer.cosmeticMatches(value, name.value)
+
+  /** Whether this team preview name is the given Pokémon, see [PokemonNormalizer.teamPreviewMatches] */
+  fun teamPreviewMatches(name: PokemonName) = PokemonNormalizer.teamPreviewMatches(value, name.value)
+
   val isMega get() = normalized.value.let { it.endsWith("-mega") || it.contains("-mega-") }
 }
 

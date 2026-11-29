@@ -209,4 +209,49 @@ class PokemonNormalizerTest {
     assertTrue(PokemonNormalizer.baseMatches("indeedee", "indeedee-f"))
     assertTrue(PokemonNormalizer.baseMatches("tatsugiri-droopy", "tatsugiri"))
   }
+
+  @Test
+  fun testCosmeticMatches_cosmeticFormsAreThePokemon() {
+    assertTrue(PokemonNormalizer.cosmeticMatches("Alcremie-Ruby-Cream", "alcremie"))
+    assertTrue(PokemonNormalizer.cosmeticMatches("vivillon-polar", "Vivillon"))
+    assertTrue(PokemonNormalizer.cosmeticMatches("squawkabilly-white", "squawkabilly"))
+    assertTrue(PokemonNormalizer.cosmeticMatches("sinistcha-masterpiece", "sinistcha"))
+    assertTrue(PokemonNormalizer.cosmeticMatches("maushold-four", "maushold"))
+    assertTrue(PokemonNormalizer.cosmeticMatches("Polteageist-Antique", "polteageist"))
+  }
+
+  // baseMatches merges these, a filter must not
+  @Test
+  fun testCosmeticMatches_differentPokemonOfASpecies() {
+    assertFalse(PokemonNormalizer.cosmeticMatches("rotom-wash", "rotom-heat"))
+    assertFalse(PokemonNormalizer.cosmeticMatches("rotom-wash", "rotom"))
+    assertFalse(PokemonNormalizer.cosmeticMatches("indeedee-f", "indeedee"))
+    assertFalse(PokemonNormalizer.cosmeticMatches("basculegion-f", "basculegion"))
+    assertFalse(PokemonNormalizer.cosmeticMatches("tauros-paldea-aqua", "tauros-paldea-blaze"))
+    assertFalse(PokemonNormalizer.cosmeticMatches("tauros-paldea-aqua", "tauros"))
+    assertFalse(PokemonNormalizer.cosmeticMatches("gourgeist-large", "gourgeist"))
+    assertFalse(PokemonNormalizer.cosmeticMatches("floette-eternal", "floette"))
+  }
+
+  @Test
+  fun testCosmeticMatches_megaIsNotACosmeticForm() {
+    assertFalse(PokemonNormalizer.cosmeticMatches("pyroar-mega", "pyroar"))
+    assertEquals("magearna-mega", PokemonNormalizer.normalizeIgnoringCosmetics("magearna-mega"))
+    assertEquals("magearna", PokemonNormalizer.normalizeIgnoringCosmetics("magearna-original"))
+  }
+
+  @Test
+  fun testTeamPreviewMatches_hiddenForms() {
+    // Showdown's "Gourgeist-*", with or without the "-*", is any size
+    assertTrue(PokemonNormalizer.teamPreviewMatches("Gourgeist-*", "gourgeist-large"))
+    assertTrue(PokemonNormalizer.teamPreviewMatches("gourgeist", "gourgeist-super"))
+    assertTrue(PokemonNormalizer.teamPreviewMatches("gourgeist", "gourgeist"))
+    assertTrue(PokemonNormalizer.teamPreviewMatches("urshifu", "urshifu-rapid-strike"))
+    // a shown form is the form
+    assertFalse(PokemonNormalizer.teamPreviewMatches("rotom-wash", "rotom-heat"))
+    assertFalse(PokemonNormalizer.teamPreviewMatches("rotom", "rotom-wash"))
+    assertTrue(PokemonNormalizer.teamPreviewMatches("vivillon-polar", "vivillon"))
+    // the name must be the one whose form is hidden
+    assertFalse(PokemonNormalizer.teamPreviewMatches("gourgeist-large", "gourgeist-small"))
+  }
 }

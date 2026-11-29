@@ -39,6 +39,21 @@ object PokemonNormalizer {
     insert("vivillon")
   }
 
+  /**
+   * The Pokémon whose forms only change their look: same stats, types and moves (e.g. Alcremie-Ruby-Cream, Vivillon-Polar).
+   * Squawkabilly's plumages are among them although their ability pools differ a little, a player seeing one Pokémon
+   */
+  private val COSMETIC_FORMS_POKEMONS = listOf(
+    "alcremie", "deerling", "dudunsparce", "flabebe", "florges", "furfrou", "gastrodon", "magearna", "maushold",
+    "poltchageist", "polteageist", "sawsbuck", "shellos", "sinistcha", "sinistea", "squawkabilly", "unown", "vivillon",
+    "zarude",
+  )
+
+  /** The Pokémon whose form Showdown hides at team preview, showing e.g. Gourgeist-* whatever its size */
+  private val HIDDEN_AT_TEAM_PREVIEW_POKEMONS = setOf(
+    "arceus", "dudunsparce", "gourgeist", "pumpkaboo", "silvally", "urshifu", "xerneas",
+  )
+
   fun pretty(s: String) = buildString {
     val first = s.first()
     append(if (first.isLetter()) first.uppercase() else first)
@@ -57,6 +72,30 @@ object PokemonNormalizer {
   fun baseMatches(p1: String, p2: String) = normalizeToBase(p1) == normalizeToBase(p2)
 
   fun normalize(s: String): String = s.lowercase().replace(' ', '-')
+
+  /**
+   * Whether two names are the same Pokémon for a player, e.g. a filter: only cosmetic forms are ignored, unlike
+   * [baseMatches] which also merges different Pokémon of a species (Rotom-Wash and Rotom-Heat, Indeedee and Indeedee-F)
+   */
+  fun cosmeticMatches(p1: String, p2: String) = normalizeIgnoringCosmetics(p1) == normalizeIgnoringCosmetics(p2)
+
+  /**
+   * Whether a team preview name is a Pokémon: as [cosmeticMatches], or the team preview hiding the Pokémon's form
+   * (e.g. Gourgeist-*, or Gourgeist once the "-*" removed, is any Gourgeist size)
+   */
+  fun teamPreviewMatches(teamPreviewName: String, name: String): Boolean {
+    val previewed = normalizeIgnoringCosmetics(teamPreviewName)
+    val other = normalizeIgnoringCosmetics(name)
+    return previewed == other || previewed in HIDDEN_AT_TEAM_PREVIEW_POKEMONS && other.startsWith("$previewed-")
+  }
+
+  /** The name without its cosmetic form (e.g. alcremie for Alcremie-Ruby-Cream), nor the team preview's "-*" */
+  fun normalizeIgnoringCosmetics(input: String): String {
+    val s = normalize(input).removeSuffix("-*")
+    // a Mega isn't a cosmetic form, e.g. of Pyroar
+    if (s.endsWith("-mega") || s.contains("-mega-")) return s
+    return COSMETIC_FORMS_POKEMONS.firstOrNull { s.startsWith("$it-") } ?: s
+  }
 
   fun normalizeToBase(input: String): String {
     val s = normalize(input)
