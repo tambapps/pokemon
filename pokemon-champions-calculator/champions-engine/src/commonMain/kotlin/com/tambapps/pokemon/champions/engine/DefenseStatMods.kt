@@ -16,10 +16,20 @@ internal object DefenseStatMods {
   ): List<Int> {
     val mods = mutableListOf<Int>()
 
+    if (defenderAbility == Ability.FLOWER_GIFT && defender.species.name.value == "Cherrim" && field.weather == Weather.SUN && !hitsPhysical) {
+      mods.add(0x1800)
+      facts.defenderAbility(defenderAbility)
+      facts.weather(field.weather)
+    }
     val oneAndHalf = (defenderAbility == Ability.MARVEL_SCALE && defender.status.isNonHealthy && hitsPhysical) ||
       (defenderAbility == Ability.GRASS_PELT && field.terrain == Terrain.GRASSY && hitsPhysical)
+    // the source reads the defender's own ability here, ignored or not (e.g. by Mold Breaker, which can't ignore it)
+    val paradoxStat = defender.paradoxBoostedStat(field)
     if (oneAndHalf) {
       mods.add(0x1800)
+      facts.defenderAbility(defenderAbility)
+    } else if ((paradoxStat == BoostableStat.DEFENSE && hitsPhysical) || (paradoxStat == BoostableStat.SPECIAL_DEFENSE && !hitsPhysical)) {
+      mods.add(0x14CD)
       facts.defenderAbility(defenderAbility)
     } else if (defenderAbility == Ability.FUR_COAT && hitsPhysical) {
       mods.add(0x2000)

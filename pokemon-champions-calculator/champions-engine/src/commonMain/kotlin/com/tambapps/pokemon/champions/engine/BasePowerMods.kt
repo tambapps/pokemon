@@ -70,7 +70,7 @@ internal object BasePowerMods {
 
     // Technician checks the power after every modifier above it, but before anything below.
     val powerSoFar = pokeRound(basePower * chainMods(mods), 0x1000)
-    strongOffenseMod(move, effectiveType, attacker, powerSoFar)?.let {
+    strongOffenseMod(move, effectiveType, effectiveCategory, attacker, powerSoFar)?.let {
       mods.add(it)
       facts.attackerAbility(attacker.resolvedAbility)
     }
@@ -169,8 +169,10 @@ internal object BasePowerMods {
     else -> null
   }
 
-  private fun strongOffenseMod(move: Move, effectiveType: PokeType, attacker: BattlePokemon, powerSoFar: Int): Int? {
+  private fun strongOffenseMod(move: Move, effectiveType: PokeType, effectiveCategory: MoveCategory, attacker: BattlePokemon, powerSoFar: Int): Int? {
     val qualifies = (attacker.resolvedAbility == Ability.TECHNICIAN && powerSoFar <= 60) ||
+      (attacker.resolvedAbility == Ability.FLARE_BOOST && attacker.status == Status.BURNED && effectiveCategory == MoveCategory.SPECIAL) ||
+      (attacker.resolvedAbility == Ability.TOXIC_BOOST && attacker.status in POISONED_STATUSES && effectiveCategory == MoveCategory.PHYSICAL) ||
       (attacker.resolvedAbility == Ability.MEGA_LAUNCHER && move.isPulse) ||
       (attacker.resolvedAbility == Ability.STRONG_JAW && move.isBite) ||
       (attacker.resolvedAbility == Ability.STEELY_SPIRIT && effectiveType == PokeType.STEEL)
@@ -196,7 +198,8 @@ internal object BasePowerMods {
 
   private fun chargeMod(effectiveType: PokeType, attacker: BattlePokemon, field: Battlefield): Boolean =
     effectiveType == PokeType.ELECTRIC &&
-      (field.attackerSide.isCharged || (attacker.resolvedAbility == Ability.ELECTROMORPHOSIS && attacker.abilityIsActive))
+      (field.attackerSide.isCharged ||
+        ((attacker.resolvedAbility == Ability.ELECTROMORPHOSIS || attacker.resolvedAbility == Ability.WIND_POWER) && attacker.abilityIsActive))
 
   private fun isDoubledByCondition(move: Move, moveUse: MoveUse, attacker: BattlePokemon, defender: BattlePokemon): Boolean = when (move.name.value) {
     "Facade" -> attacker.status.isNonHealthy

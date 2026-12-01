@@ -17,10 +17,11 @@ internal fun isSpreadHit(move: Move, attacker: BattlePokemon, field: Battlefield
   move.isSpread || (move.name.value == "Expanding Force" && field.terrain == Terrain.PSYCHIC && attacker.isAttackerGrounded(field))
 
 /**
- * Whether the move has priority this time, ported from checkConditionalPriority: Grassy Glide in Grassy Terrain, and
- * Gale Wings' Flying-type moves at full HP.
+ * Whether the move has priority this time, ported from checkConditionalPriority: Triage's healing moves, Grassy Glide in
+ * Grassy Terrain, and Gale Wings' Flying-type moves at full HP.
  */
 internal fun hasEffectivePriority(move: Move, attacker: BattlePokemon, field: Battlefield): Boolean =
   move.hasPriority ||
+    (move.isHealing && attacker.resolvedAbility == Ability.TRIAGE) ||
     (move.name.value == "Grassy Glide" && field.terrain == Terrain.GRASSY && attacker.isAttackerGrounded(field)) ||
     (attacker.resolvedAbility == Ability.GALE_WINGS && fieldResolvedTypeOf(move, attacker, field) == PokeType.FLYING && attacker.hp == attacker.maxHp)

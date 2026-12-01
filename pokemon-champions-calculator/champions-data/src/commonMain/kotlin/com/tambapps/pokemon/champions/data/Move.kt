@@ -29,6 +29,10 @@ data class Move(
   val isPunch: Boolean = false,
   /** Sharpness. */
   val isSlice: Boolean = false,
+  /** Wind Rider, Wind Power. */
+  val isWind: Boolean = false,
+  /** Triage. */
+  val isHealing: Boolean = false,
   /** Hits both opponents in Doubles for 0.75x damage instead of the full amount. */
   val isSpread: Boolean = false,
   /** Fissure, Guillotine, Horn Drill, Sheer Cold: bypassed by Sturdy. */

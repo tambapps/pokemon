@@ -3,6 +3,7 @@ package com.tambapps.pokemon.champions.engine
 import com.tambapps.pokemon.AbilityName
 import com.tambapps.pokemon.champions.data.Ability
 import com.tambapps.pokemon.champions.data.HitCount
+import com.tambapps.pokemon.champions.data.Item
 import com.tambapps.pokemon.champions.data.Move
 import com.tambapps.pokemon.champions.data.MoveCategory
 import com.tambapps.pokemon.champions.engine.description.CalcFactsBuilder
@@ -122,9 +123,11 @@ object DamageCalculator {
       return HitCalc(noDamage(rolls, typeEffectiveness = 1.0, facts, statDisplay), isFullCalc = false, hitsPhysical = false, effectiveCategory)
     }
 
-    // Mold Breaker ignores the defender's ability (every one legal in Champions can be ignored)
-    val defenderAbility = if (attacker.resolvedAbility == Ability.MOLD_BREAKER) {
-      facts.attackerAbility(attacker.resolvedAbility)
+    // abilityIgnore: Mold Breaker and the like ignore the defender's ability, but a few, and an Ability Shield's holder's
+    val defenderAbility = if (ignoresAbilities(attacker, move) && defender.resolvedAbility !in UNIGNORABLE_ABILITIES &&
+      defender.effectiveItem != Item.ABILITY_SHIELD
+    ) {
+      if (attacker.resolvedAbility in MOLD_BREAKERS) facts.attackerAbility(attacker.resolvedAbility)
       Ability.NO_ABILITY
     } else {
       defender.resolvedAbility
@@ -138,7 +141,8 @@ object DamageCalculator {
     }
     facts.hp = StatInvestment.of(defender, Stat.HP)
 
-    val typeEffectiveness = TypeEffectivenessCalculator.effectivenessOf(move, effectiveType, attacker, defender, field)
+    // already written in the facts by the immunity check
+    val typeEffectiveness = TypeEffectivenessCalculator.effectivenessOf(move, effectiveType, attacker, defender, field, CalcFactsBuilder(), defenderAbility)
     FixedDamage.rollsOf(battle, moveUse, effectiveCategory, facts, statDisplay)?.let { rolls ->
       return HitCalc(noDamage(rolls, typeEffectiveness, facts, statDisplay), isFullCalc = false, hitsPhysical = false, effectiveCategory)
     }

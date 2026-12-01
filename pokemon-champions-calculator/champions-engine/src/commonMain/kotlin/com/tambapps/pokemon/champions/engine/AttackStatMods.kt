@@ -22,15 +22,44 @@ internal object AttackStatMods {
     val category = effectiveCategoryOf(move, attacker, defender)
     val mods = mutableListOf<Int>()
 
-    val oneAndHalfMod = offensiveOneAndHalfMod(move, effectiveType, attacker, category)
-    if (oneAndHalfMod != null) {
-      mods.add(oneAndHalfMod)
+    // Slow Start, Defeatist
+    if ((attacker.resolvedAbility == Ability.SLOW_START && attacker.abilityIsActive && category == MoveCategory.PHYSICAL) ||
+      (attacker.resolvedAbility == Ability.DEFEATIST && attacker.hp <= attacker.maxHp / 2.0)
+    ) {
+      mods.add(0x800)
       facts.attackerAbility(attacker.resolvedAbility)
-    } else {
-      solarPowerMod(attacker, category, field)?.let {
-        mods.add(it)
+    }
+    if (attacker.resolvedAbility == Ability.FLOWER_GIFT && attacker.species.name.value == "Cherrim" && field.weather == Weather.SUN &&
+      category == MoveCategory.PHYSICAL
+    ) {
+      mods.add(0x1800)
+      facts.attackerAbility(attacker.resolvedAbility)
+      facts.weather(field.weather)
+    }
+
+    val oneAndHalfMod = offensiveOneAndHalfMod(move, effectiveType, attacker, category)
+    val solarPower = solarPowerMod(attacker, category, field)
+    when {
+      oneAndHalfMod != null -> {
+        mods.add(oneAndHalfMod)
+        facts.attackerAbility(attacker.resolvedAbility)
+      }
+      solarPower != null -> {
+        mods.add(solarPower)
         facts.attackerAbility(attacker.resolvedAbility)
         facts.weather(field.weather)
+      }
+      // Protosynthesis, Quark Drive, Transistor
+      (attacker.paradoxBoostedStat(field) == BoostableStat.ATTACK && category == MoveCategory.PHYSICAL) ||
+        (attacker.paradoxBoostedStat(field) == BoostableStat.SPECIAL_ATTACK && category == MoveCategory.SPECIAL) ||
+        (attacker.resolvedAbility == Ability.TRANSISTOR && effectiveType == PokeType.ELECTRIC) -> {
+        mods.add(0x14CD)
+        facts.attackerAbility(attacker.resolvedAbility)
+      }
+      (attacker.resolvedAbility == Ability.ORICHALCUM_PULSE && field.weather == Weather.SUN && category == MoveCategory.PHYSICAL) ||
+        (attacker.resolvedAbility == Ability.HADRON_ENGINE && field.terrain == Terrain.ELECTRIC && category == MoveCategory.SPECIAL) -> {
+        mods.add(0x1555)
+        facts.attackerAbility(attacker.resolvedAbility)
       }
     }
 
@@ -72,7 +101,11 @@ internal object AttackStatMods {
       (attacker.resolvedAbility == Ability.BLAZE && belowThirdHp && effectiveType == PokeType.FIRE) ||
       (attacker.resolvedAbility == Ability.TORRENT && belowThirdHp && effectiveType == PokeType.WATER) ||
       (attacker.resolvedAbility == Ability.SWARM && belowThirdHp && effectiveType == PokeType.BUG) ||
+      (attacker.resolvedAbility == Ability.DRAGON_S_MAW && effectiveType == PokeType.DRAGON) ||
       (attacker.resolvedAbility == Ability.FLASH_FIRE && attacker.abilityIsActive && effectiveType == PokeType.FIRE) ||
+      (attacker.resolvedAbility == Ability.STEELWORKER && effectiveType == PokeType.STEEL) ||
+      (attacker.resolvedAbility == Ability.GORILLA_TACTICS && category == MoveCategory.PHYSICAL) ||
+      (attacker.resolvedAbility == Ability.ROCKY_PAYLOAD && effectiveType == PokeType.ROCK) ||
       (attacker.resolvedAbility == Ability.SHARPNESS && move.isSlice) ||
       (attacker.resolvedAbility == Ability.FIRE_MANE && effectiveType == PokeType.FIRE) ||
       ((attacker.resolvedAbility == Ability.PLUS || attacker.resolvedAbility == Ability.MINUS) && attacker.abilityIsActive && category == MoveCategory.SPECIAL)

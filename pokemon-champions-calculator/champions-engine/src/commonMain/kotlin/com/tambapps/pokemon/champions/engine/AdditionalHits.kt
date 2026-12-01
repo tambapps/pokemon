@@ -24,7 +24,10 @@ import kotlin.math.min
 internal object AdditionalHits {
 
   private val BURN_HEALING_BERRIES = setOf(Item.RAWST_BERRY, Item.LUM_BERRY)
-  private val BURN_IMMUNE_ABILITIES = setOf(Ability.WATER_BUBBLE, Ability.THERMAL_EXCHANGE, Ability.PURIFYING_SALT)
+  private val BURN_IMMUNE_ABILITIES = setOf(
+    Ability.WATER_VEIL, Ability.WATER_BUBBLE, Ability.COMATOSE, Ability.THERMAL_EXCHANGE, Ability.PURIFYING_SALT,
+  )
+  private val SPEED_BASED_MOVES = setOf("Electro Ball", "Gyro Ball")
 
   /** Every hit of the move, the first one being [first], recording the facts the whole move's description mentions. */
   fun hitsOf(
@@ -45,7 +48,13 @@ internal object AdditionalHits {
     val isTriple = move.hasEscalatingPower && !isParentalBond
     val isMultiscale = defender.resolvedAbility == Ability.MULTISCALE && defender.hp == defender.maxHp
     val isWeakArmor = defender.resolvedAbility == Ability.WEAK_ARMOR && first.hitsPhysical && defender.boosts.defense > -6
-    val isGooey = defender.resolvedAbility == Ability.GOOEY && makesContact(move, attacker, first.effectiveCategory)
+    // Tangling Hair too, and Cotton Down (contact or not), only when it matters to the source: an attacker with Defiant or
+    // Competitive, or Electro Ball and Gyro Ball, if its holder's own Speed can still drop
+    val isGooey = ((defender.resolvedAbility == Ability.GOOEY || defender.resolvedAbility == Ability.TANGLING_HAIR) &&
+      makesContact(move, attacker, first.effectiveCategory)) ||
+      (defender.resolvedAbility == Ability.COTTON_DOWN &&
+        (attacker.resolvedAbility == Ability.DEFIANT || attacker.resolvedAbility == Ability.COMPETITIVE || move.name.value in SPEED_BASED_MOVES) &&
+        defender.boosts.speed > -6)
     val isStamina = defender.resolvedAbility == Ability.STAMINA && first.hitsPhysical && defender.boosts.defense < 6
     val isSpicySpray = defender.resolvedAbility == Ability.SPICY_SPRAY && first.effectiveCategory == MoveCategory.PHYSICAL &&
       canBeBurned(attacker, effectiveTypeOf(move, attacker, field), field)

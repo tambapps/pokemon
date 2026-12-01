@@ -2,26 +2,33 @@ package com.tambapps.pokemon.champions.engine
 
 import com.tambapps.pokemon.champions.data.Ability
 
-// The source calculator's ABILITY_TOGGLE_ON / ABILITY_TOGGLE_OFF (ap_calc.js), scoped to Champions
+// The source calculator's ABILITY_TOGGLE_ON / ABILITY_TOGGLE_OFF (ap_calc.js), for Gen 9+. Protosynthesis and Quark
+// Drive have their own checkbox there ("advanced", off by default) activating them manually: their toggle here
 private val ABILITIES_ACTIVE_BY_DEFAULT = setOf(
-  Ability.INTIMIDATE, Ability.PROTEAN, Ability.LIBERO, Ability.SUPERSWEET_SYRUP,
+  Ability.INTIMIDATE, Ability.SLOW_START, Ability.PROTEAN, Ability.LIBERO, Ability.INTREPID_SWORD, Ability.DAUNTLESS_SHIELD,
+  Ability.SUPERSWEET_SYRUP,
 )
 private val ABILITIES_INACTIVE_BY_DEFAULT = setOf(
   Ability.FLASH_FIRE, Ability.PLUS, Ability.MINUS, Ability.TRACE, Ability.STAKEOUT,
-  Ability.SAND_SPIT, Ability.ELECTROMORPHOSIS, Ability.SEED_SOWER,
+  Ability.SAND_SPIT, Ability.BATTLE_BOND, Ability.ELECTROMORPHOSIS, Ability.WIND_POWER, Ability.SEED_SOWER,
+  Ability.PROTOSYNTHESIS, Ability.QUARK_DRIVE,
 )
 
-// The source calculator's setField (ap_calc.js) auto abilities, scoped to Champions
+// The source calculator's setField (ap_calc.js) auto abilities, but the primal weathers (Desolate Land, Primordial
+// Sea, Delta Stream), which this engine doesn't have
 private val WEATHER_ABILITIES = mapOf(
   Ability.DROUGHT to Weather.SUN,
   Ability.DRIZZLE to Weather.RAIN,
   Ability.SAND_STREAM to Weather.SAND,
   Ability.SNOW_WARNING to Weather.SNOW,
+  Ability.ORICHALCUM_PULSE to Weather.SUN,
 )
 private val TERRAIN_ABILITIES = mapOf(
   Ability.GRASSY_SURGE to Terrain.GRASSY,
+  Ability.MISTY_SURGE to Terrain.MISTY,
   Ability.ELECTRIC_SURGE to Terrain.ELECTRIC,
   Ability.PSYCHIC_SURGE to Terrain.PSYCHIC,
+  Ability.HADRON_ENGINE to Terrain.ELECTRIC,
 )
 
 /**

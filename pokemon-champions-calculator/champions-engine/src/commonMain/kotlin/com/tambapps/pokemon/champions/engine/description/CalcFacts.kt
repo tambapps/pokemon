@@ -116,6 +116,8 @@ data class CalcFacts(
   val moveBasePower: Double? = null,
   val moveType: PokeType? = null,
   val hits: Int? = null,
+  /** Collision Course and Electro Drift's boost on a super effective hit */
+  val isCourseDriftSuperEffective: Boolean = false,
   val defenseBoost: Int = 0,
   val hp: StatInvestment? = null,
   val defenseStat: StatInvestment? = null,
@@ -168,6 +170,7 @@ data class CalcFacts(
       type != null -> append("($type) ")
     }
     hits?.let { append("($it hits) ") }
+    if (isCourseDriftSuperEffective) append("(Super Effective) ")
     append("vs. ")
     appendBoost(defenseBoost)
     appendIfSet(hp?.text(display))

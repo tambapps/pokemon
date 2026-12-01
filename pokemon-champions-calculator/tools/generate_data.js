@@ -56,14 +56,16 @@ for (const f of ['pokedex.js', 'stat_data.js', 'type_data.js', 'nature_data.js',
 // The species and moves are the source's "natdex" Champions data (its dex switch), not only the ones legal today: a
 // regulation legalizing more of them (e.g. the Megas of Darkrai, Zeraora...) then needs no new version. The source
 // builds its Champions dex and moves by picking from these, so the legal ones are the same. Which species and moves a
-// regulation allows is up to the app. The items are the natdex ones too, the engine implementing the effects the source
-// gives them (e.g. Choice Band); the Ability enum stays the legal ones.
+// regulation allows is up to the app. The items and abilities are the natdex ones too, the engine implementing the
+// effects the source gives them (e.g. Choice Band, Gorilla Tactics).
 const {
   POKEDEX_ZA_NATDEX: POKEDEX_CHAMPIONS,
   MOVES_CHAMPIONS_NATDEX: MOVES_CHAMPIONS,
   ITEMS_ZA_NATDEX: NATDEX_ITEMS,
-  ABILITIES_CHAMPIONS, TYPE_CHART_SV, MEGA_STONE_USER_LOOKUP,
+  ABILITIES_CHAMPIONS_NATDEX,
+  TYPE_CHART_SV, MEGA_STONE_USER_LOOKUP,
 } = sandbox;
+const ABILITIES_CHAMPIONS = [...new Set(ABILITIES_CHAMPIONS_NATDEX)];
 const MEGA_STONE_ITEMS = NATDEX_ITEMS;
 // the Z-Crystals of the natdex items, not in Champions (no Z-Moves)
 const ITEMS = [...new Set(NATDEX_ITEMS)].filter((item) => !/ium Z$/.test(item));
@@ -136,7 +138,7 @@ for (const [name, mon] of Object.entries(POKEDEX_CHAMPIONS)) {
 // Typeless PokeType value to exist. ---
 const MOVE_FIELDS = [
   'bp', 'type', 'category', 'makesContact', 'isSound', 'isBullet', 'isPulse',
-  'isBite', 'isPunch', 'isSlice', 'isSpread', 'isOHKO', 'hasSecondaryEffect',
+  'isBite', 'isPunch', 'isSlice', 'isWind', 'isHealing', 'isSpread', 'isOHKO', 'hasSecondaryEffect',
   'ignoresBurn', 'ignoresDefenseBoosts', 'ignoresScreens', 'dealsPhysicalDamage',
   'hitRange', 'isTripleHit', 'alwaysCrit', 'canDouble', 'linearAddBP', 'isPriority',
   'recoilHP', 'hasCrash', 'statChange',
@@ -249,7 +251,9 @@ ${sentinelLine}${lines.join('\n')}
 }
 
 const abilityDoc = `/**
- * Every ability legal in the Champions format, as a closed enum.
+ * Every ability of the Champions format, the ones not legal yet included (the source calculator's natdex abilities), as
+ * a closed enum: a regulation legalizing one needs no new version, the engine implementing the effects the source
+ * calculator gives them (e.g. Gorilla Tactics).
  *
  * Everywhere else in this project, an ability is an [com.tambapps.pokemon.AbilityName]: a
  * normalized wrapper around whatever string a pokepaste or replay log happens to contain,
@@ -280,7 +284,7 @@ const itemDoc = `/**
  */`;
 writeEnum('Ability.kt', 'Ability', 'AbilityName', [...ABILITIES_CHAMPIONS].sort(), abilityDoc, {
   id: 'NO_ABILITY',
-  comment: 'Every Pokemon has some ability; this stands in for one this engine doesn\'t recognize (unset, a typo, or a name Champions doesn\'t currently support) so the field never needs to be null.',
+  comment: 'Every Pokemon has some ability; this stands in for one this engine doesn\'t recognize (unset, a typo, or a name the source calculator doesn\'t know) so the field never needs to be null.',
 });
 writeEnum('Item.kt', 'Item', 'ItemName', [...ITEMS].sort(), itemDoc);
 

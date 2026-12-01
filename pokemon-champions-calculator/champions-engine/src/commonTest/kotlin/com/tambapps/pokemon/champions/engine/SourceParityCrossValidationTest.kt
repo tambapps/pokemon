@@ -644,6 +644,43 @@ class SourceParityCrossValidationTest {
   }
 
   @Test
+  fun tanglingHairTriggersDefiant() {
+    assertMove(
+      listOf(
+        listOf(13, 13, 13, 14, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 16),
+        listOf(25, 25, 26, 26, 26, 27, 27, 27, 27, 28, 28, 28, 29, 29, 29, 30),
+      ),
+      "20+ Atk Defiant Kingambit Double Hit (2 hits) vs. 20 HP  / 20+ Def Tangling Hair Toxapex",
+      "guaranteed 4HKO",
+      kingambit(), toxapex("Tangling Hair"), move("Double Hit"), hits = 2,
+    )
+  }
+
+  @Test
+  fun cottonDownTriggersDefiant() {
+    assertMove(
+      listOf(
+        listOf(13, 13, 13, 14, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 16),
+        listOf(25, 25, 26, 26, 26, 27, 27, 27, 27, 28, 28, 28, 29, 29, 29, 30),
+      ),
+      "20+ Atk Defiant Kingambit Double Hit (2 hits) vs. 20 HP  / 20+ Def Cotton Down Toxapex",
+      "guaranteed 4HKO",
+      kingambit(), toxapex("Cotton Down"), move("Double Hit"), hits = 2,
+    )
+  }
+
+  // Water Veil can't be burned
+  @Test
+  fun spicySprayDoesntBurnWaterVeil() {
+    assertMove(
+      listOf(listOf(13, 13, 13, 13, 13, 13, 15, 15, 15, 15, 15, 15, 15, 15, 15, 16)),
+      "20+ Atk Garchomp Scale Shot (3 hits) vs. 20 HP  / 20+ Def Toxapex",
+      "guaranteed 4HKO",
+      garchomp("Water Veil"), toxapex("Spicy Spray"), move("Scale Shot"), hits = 3,
+    )
+  }
+
+  @Test
   fun spicySprayBurnsTheAttacker() {
     assertMove(
       listOf(

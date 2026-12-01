@@ -8,8 +8,10 @@ import com.tambapps.pokemon.champions.data.MoveCategory
 import com.tambapps.pokemon.champions.engine.description.CalcFactsBuilder
 import com.tambapps.pokemon.champions.engine.description.Screen
 
-/** Ported from calcFinalMods, scoped to Champions. */
+/** Ported from calcFinalMods, scoped to Champions' natdex data. */
 internal object FinalMods {
+
+  private val COURSE_DRIFT_MOVES = setOf("Collision Course", "Electro Drift")
 
   fun resolve(
     move: Move,
@@ -26,11 +28,23 @@ internal object FinalMods {
     val mods = mutableListOf<Int>()
 
     screenMod(move, effectiveCategory, field, isCritical, facts)?.let(mods::add)
+    if (attacker.resolvedAbility == Ability.NEUROFORCE && typeEffectiveness > 1) {
+      mods.add(0x1400)
+      facts.attackerAbility(attacker.resolvedAbility)
+    }
+    if (move.name.value in COURSE_DRIFT_MOVES && typeEffectiveness > 1) {
+      mods.add(0x1555)
+      facts.isCourseDriftSuperEffective = true
+    }
     if (attacker.resolvedAbility == Ability.SNIPER && isCritical) {
       mods.add(0x1800)
       facts.attackerAbility(attacker.resolvedAbility)
     }
-    if (defenderAbility == Ability.MULTISCALE && defender.hp == defender.maxHp) {
+    if (attacker.resolvedAbility == Ability.TINTED_LENS && typeEffectiveness < 1) {
+      mods.add(0x2000)
+      facts.attackerAbility(attacker.resolvedAbility)
+    }
+    if ((defenderAbility == Ability.MULTISCALE || defenderAbility == Ability.SHADOW_SHIELD) && defender.hp == defender.maxHp) {
       mods.add(0x800)
       facts.defenderAbility(defenderAbility)
     }
@@ -42,12 +56,18 @@ internal object FinalMods {
       mods.add(0x800)
       facts.defenderAbility(defenderAbility)
     }
-    // Mold Breaker ignores the ally's Friend Guard too
-    if (field.defenderSide.hasFriendGuard && attacker.resolvedAbility != Ability.MOLD_BREAKER) {
+    if (defenderAbility == Ability.ICE_SCALES && effectiveCategory == MoveCategory.SPECIAL) {
+      mods.add(0x800)
+      facts.defenderAbility(defenderAbility)
+    }
+    // Mold Breaker and the like ignore the ally's Friend Guard too
+    if (field.defenderSide.hasFriendGuard && !ignoresAbilities(attacker, move)) {
       mods.add(0xC00)
       facts.isFriendGuard = true
     }
-    if ((defenderAbility == Ability.SOLID_ROCK || defenderAbility == Ability.FILTER) && typeEffectiveness > 1) {
+    if ((defenderAbility == Ability.SOLID_ROCK || defenderAbility == Ability.FILTER || defenderAbility == Ability.PRISM_ARMOR) &&
+      typeEffectiveness > 1
+    ) {
       mods.add(0xC00)
       facts.defenderAbility(defenderAbility)
     }
@@ -94,7 +114,7 @@ internal object FinalMods {
   private fun resistBerryMod(effectiveType: PokeType, attacker: BattlePokemon, defender: BattlePokemon, typeEffectiveness: Double, defenderAbility: Ability): Int? {
     val item = defender.effectiveItem
     val resists = resistsType(item, effectiveType) && (typeEffectiveness > 1 || effectiveType == PokeType.NORMAL)
-    if (!resists || attacker.resolvedAbility == Ability.UNNERVE) return null
+    if (!resists || attacker.resolvedAbility == Ability.UNNERVE || attacker.resolvedAbility == Ability.AS_ONE) return null
     return if (defenderAbility == Ability.RIPEN) 0x400 else 0x800
   }
 }

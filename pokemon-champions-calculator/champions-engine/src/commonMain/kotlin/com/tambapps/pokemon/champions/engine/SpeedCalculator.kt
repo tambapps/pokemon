@@ -14,6 +14,7 @@ object SpeedCalculator {
     multiplier *= itemSpeedMultiplier(pokemon)
     multiplier *= abilitySpeedMultiplier(pokemon, field)
     if (side.hasTailwind) multiplier *= 2.0
+    if (pokemon.paradoxBoostedStat(field) == BoostableStat.SPEED) multiplier *= 1.5
 
     var speed = pokeRound(boosted * multiplier)
 
@@ -37,6 +38,8 @@ object SpeedCalculator {
 
   private fun abilitySpeedMultiplier(pokemon: BattlePokemon, field: Battlefield): Double = when {
     pokemon.resolvedAbility == Ability.QUICK_FEET && pokemon.status.isNonHealthy -> 1.5
+    // whatever its toggle, which only halves its Attack
+    pokemon.resolvedAbility == Ability.SLOW_START -> 0.5
     pokemon.resolvedAbility == Ability.CHLOROPHYLL && field.weather == Weather.SUN -> 2.0
     pokemon.resolvedAbility == Ability.SWIFT_SWIM && field.weather == Weather.RAIN -> 2.0
     pokemon.resolvedAbility == Ability.SAND_RUSH && field.weather == Weather.SAND -> 2.0

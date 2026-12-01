@@ -17,7 +17,7 @@ internal object BasePowerResolver {
     facts: CalcFactsBuilder = CalcFactsBuilder(),
     defenderAbility: Ability = defender.resolvedAbility,
   ): Int {
-    val custom = customBasePower(move, moveUse, attacker, defender, field)
+    val custom = customBasePower(move, moveUse, attacker, defender, field, defenderAbility)
     val base = custom ?: move.basePower
     describeBasePower(move, base, moveUse, attacker, field, facts, defenderAbility)
     return if (move.hasEscalatingPower) base * moveUse.hitNumber else base
@@ -71,7 +71,14 @@ internal object BasePowerResolver {
   // Payback-style moves doubled by the move use, except Lash Out, doubled among BasePowerMods instead
   private fun isDoubledByUse(move: Move, moveUse: MoveUse) = moveUse.isPowerDoubled && move.name.value != LASH_OUT
 
-  private fun customBasePower(move: Move, moveUse: MoveUse, attacker: BattlePokemon, defender: BattlePokemon, field: Battlefield): Int? =
+  private fun customBasePower(
+    move: Move,
+    moveUse: MoveUse,
+    attacker: BattlePokemon,
+    defender: BattlePokemon,
+    field: Battlefield,
+    defenderAbility: Ability,
+  ): Int? =
     when (move.name.value) {
       "Gyro Ball" -> gyroBallPower(attacker, defender, field)
       "Electro Ball" -> electroBallPower(attacker, defender, field)
@@ -83,7 +90,8 @@ internal object BasePowerResolver {
       "Hard Press" -> hardPressPower(defender.hp, defender.maxHp)
       "Stored Power", "Power Trip" -> 20 + 20 * countPositiveBoosts(attacker.boosts)
       "Acrobatics" -> if (attacker.holdsItem) 55 else 110
-      "Hex", "Infernal Parade" -> move.basePower * (if (defender.status.isNonHealthy) 2 else 1)
+      // Comatose counting as a status
+      "Hex", "Infernal Parade" -> move.basePower * (if (defender.status.isNonHealthy || defenderAbility == Ability.COMATOSE) 2 else 1)
       "Weather Ball" -> move.basePower * (if (field.weather != Weather.NONE || attacker.resolvedAbility == Ability.MEGA_SOL) 2 else 1)
       "Terrain Pulse" -> move.basePower * (if (field.terrain != Terrain.NONE && attacker.isAttackerGrounded(field)) 2 else 1)
       "Rising Voltage" -> move.basePower * (if (field.terrain == Terrain.ELECTRIC && defender.isDefenderGrounded(field)) 2 else 1)

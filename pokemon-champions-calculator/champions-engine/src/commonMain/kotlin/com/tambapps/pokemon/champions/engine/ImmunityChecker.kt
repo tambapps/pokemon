@@ -28,12 +28,17 @@ object ImmunityChecker {
     facts: CalcFactsBuilder,
     defenderAbility: Ability = defender.resolvedAbility,
   ): Boolean {
-    if (TypeEffectivenessCalculator.effectivenessOf(move, effectiveType, attacker, defender, field, facts) == 0.0) return true
+    val typeEffectiveness = TypeEffectivenessCalculator.effectivenessOf(move, effectiveType, attacker, defender, field, facts, defenderAbility)
+    if (typeEffectiveness == 0.0) return true
     val levitates = (defenderAbility == Ability.LEVITATE || defenderAbility == Ability.EELEVATE) && defender.effectiveItem != Item.IRON_BALL
-    val blockingAbility = typeImmunityAbilityBlocks(effectiveType, defenderAbility) ||
+    // Struggle being Typeless
+    val wonderGuardBlocks = defenderAbility == Ability.WONDER_GUARD && typeEffectiveness <= 1 && move.name.value != STRUGGLE_MOVE_NAME
+    val blockingAbility = wonderGuardBlocks ||
+      typeImmunityAbilityBlocks(effectiveType, defenderAbility) ||
       (effectiveType == PokeType.GROUND && !field.isGravity && levitates) ||
       (move.isBullet && defenderAbility == Ability.BULLETPROOF) ||
-      (move.isSound && defenderAbility == Ability.SOUNDPROOF)
+      (move.isSound && defenderAbility == Ability.SOUNDPROOF) ||
+      (move.isWind && defenderAbility == Ability.WIND_RIDER)
     if (blockingAbility) {
       facts.defenderAbility(defenderAbility)
       return true
@@ -56,7 +61,7 @@ object ImmunityChecker {
       return true
     }
     if (hasEffectivePriority(move, attacker, field)) {
-      if (defenderAbility == Ability.QUEENLY_MAJESTY || defenderAbility == Ability.ARMOR_TAIL) {
+      if (defenderAbility == Ability.QUEENLY_MAJESTY || defenderAbility == Ability.DAZZLING || defenderAbility == Ability.ARMOR_TAIL) {
         facts.defenderAbility(defenderAbility)
         return true
       }
@@ -65,13 +70,15 @@ object ImmunityChecker {
         return true
       }
     }
+    if (move.name.value == "Dream Eater" && defender.status != Status.ASLEEP && defenderAbility != Ability.COMATOSE) return true
     return false
   }
 
   private fun typeImmunityAbilityBlocks(effectiveType: PokeType, defenderAbility: Ability): Boolean = when {
     effectiveType == PokeType.GRASS && defenderAbility == Ability.SAP_SIPPER -> true
-    effectiveType == PokeType.FIRE && defenderAbility == Ability.FLASH_FIRE -> true
-    effectiveType == PokeType.WATER && (defenderAbility == Ability.DRY_SKIN || defenderAbility == Ability.WATER_ABSORB) -> true
+    effectiveType == PokeType.FIRE && (defenderAbility == Ability.FLASH_FIRE || defenderAbility == Ability.WELL_BAKED_BODY) -> true
+    effectiveType == PokeType.WATER &&
+      (defenderAbility == Ability.DRY_SKIN || defenderAbility == Ability.WATER_ABSORB || defenderAbility == Ability.STORM_DRAIN) -> true
     effectiveType == PokeType.ELECTRIC && (defenderAbility == Ability.MOTOR_DRIVE || defenderAbility == Ability.VOLT_ABSORB || defenderAbility == Ability.LIGHTNING_ROD) -> true
     effectiveType == PokeType.GROUND && defenderAbility == Ability.EARTH_EATER -> true
     else -> false

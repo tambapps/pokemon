@@ -2279,5 +2279,359 @@
     "attacker": { "name": "Latios", "ability": "Levitate", "item": "Soul Dew", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
     "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
     "move": "Draco Meteor"
+  },
+  {
+    "id": "slow-start",
+    "attacker": { "name": "Regigigas", "ability": "Slow Start", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 }, "abilityOn": true },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Body Slam"
+  },
+  {
+    "id": "slow-start-off",
+    "attacker": { "name": "Regigigas", "ability": "Slow Start", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Body Slam"
+  },
+  {
+    "id": "slow-start-defender",
+    "attacker": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Regigigas", "ability": "Slow Start", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 }, "abilityOn": true },
+    "move": "Close Combat"
+  },
+  {
+    "id": "defeatist",
+    "attacker": { "name": "Archeops", "ability": "Defeatist", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 }, "curHpFraction": 0.5 },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Stone Edge"
+  },
+  {
+    "id": "flower-gift",
+    "attacker": { "name": "Cherrim", "ability": "Flower Gift", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Petal Blizzard",
+    "field": { "weather": "Sun" }
+  },
+  {
+    "id": "flower-gift-defender",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Cherrim", "ability": "Flower Gift", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Moonblast",
+    "field": { "weather": "Sun" }
+  },
+  {
+    "id": "dragons-maw",
+    "attacker": { "name": "Regidrago", "ability": "Dragon's Maw", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Dragon Claw"
+  },
+  {
+    "id": "steelworker",
+    "attacker": { "name": "Dhelmise", "ability": "Steelworker", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Iron Head"
+  },
+  {
+    "id": "gorilla-tactics",
+    "attacker": { "name": "Darmanitan-Galar", "ability": "Gorilla Tactics", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Icicle Crash"
+  },
+  {
+    "id": "rocky-payload",
+    "attacker": { "name": "Bombirdier", "ability": "Rocky Payload", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Rock Slide"
+  },
+  {
+    "id": "transistor",
+    "attacker": { "name": "Regieleki", "ability": "Transistor", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Thunderbolt"
+  },
+  {
+    "id": "orichalcum-pulse",
+    "attacker": { "name": "Koraidon", "ability": "Orichalcum Pulse", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Close Combat",
+    "field": { "weather": "Sun" }
+  },
+  {
+    "id": "hadron-engine",
+    "attacker": { "name": "Miraidon", "ability": "Hadron Engine", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Thunderbolt",
+    "field": { "terrain": "Electric" }
+  },
+  {
+    "id": "protosynthesis",
+    "attacker": { "name": "Flutter Mane", "ability": "Protosynthesis", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Moonblast",
+    "field": { "weather": "Sun" }
+  },
+  {
+    "id": "protosynthesis-inactive",
+    "attacker": { "name": "Flutter Mane", "ability": "Protosynthesis", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Moonblast"
+  },
+  {
+    "id": "quark-drive-booster-energy",
+    "attacker": { "name": "Iron Hands", "ability": "Quark Drive", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 }, "item": "Booster Energy" },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Drain Punch"
+  },
+  {
+    "id": "quark-drive-defender",
+    "attacker": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Iron Treads", "ability": "Quark Drive", "nature": "Impish", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Earthquake",
+    "field": { "terrain": "Electric" }
+  },
+  {
+    "id": "quark-drive-speed",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Iron Bundle", "ability": "Quark Drive", "nature": "Timid", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 12, "sd": 8, "sp": 20 } },
+    "move": "Electro Ball",
+    "field": { "terrain": "Electric" }
+  },
+  {
+    "id": "intrepid-sword",
+    "attacker": { "name": "Zacian", "ability": "Intrepid Sword", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Play Rough"
+  },
+  {
+    "id": "dauntless-shield",
+    "attacker": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Zamazenta", "ability": "Dauntless Shield", "nature": "Impish", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Earthquake"
+  },
+  {
+    "id": "wind-rider",
+    "attacker": { "name": "Brambleghast", "ability": "Wind Rider", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Power Whip",
+    "field": { "attackerTailwind": true }
+  },
+  {
+    "id": "download",
+    "attacker": { "name": "Porygon-Z", "ability": "Download", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Tri Attack"
+  },
+  {
+    "id": "embody-aspect",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Ogerpon", "ability": "Embody Aspect", "nature": "Jolly", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 12, "sd": 8, "sp": 20 } },
+    "move": "Electro Ball"
+  },
+  {
+    "id": "air-lock",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Rayquaza", "ability": "Air Lock", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Flamethrower",
+    "field": { "weather": "Sun" }
+  },
+  {
+    "id": "intimidate-full-metal-body",
+    "attacker": { "name": "Solgaleo", "ability": "Full Metal Body", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Incineroar", "ability": "Intimidate", "nature": "Careful", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 }, "abilityOn": true },
+    "move": "Iron Head"
+  },
+  {
+    "id": "intimidate-clear-amulet",
+    "attacker": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 }, "item": "Clear Amulet" },
+    "defender": { "name": "Incineroar", "ability": "Intimidate", "nature": "Careful", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 }, "abilityOn": true },
+    "move": "Earthquake"
+  },
+  {
+    "id": "intimidate-adrenaline-orb",
+    "attacker": { "name": "Toxapex", "ability": "Merciless", "nature": "Relaxed", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 0 }, "item": "Adrenaline Orb" },
+    "defender": { "name": "Incineroar", "ability": "Intimidate", "nature": "Careful", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 }, "abilityOn": true },
+    "move": "Gyro Ball"
+  },
+  {
+    "id": "teravolt",
+    "attacker": { "name": "Zekrom", "ability": "Teravolt", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Rotom-Wash", "ability": "Levitate", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Earthquake"
+  },
+  {
+    "id": "turboblaze-shadow-shield",
+    "attacker": { "name": "Reshiram", "ability": "Turboblaze", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Lunala", "ability": "Shadow Shield", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Blue Flare"
+  },
+  {
+    "id": "sunsteel-strike-ignores-abilities",
+    "attacker": { "name": "Solgaleo", "ability": "Full Metal Body", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Gardevoir", "ability": "Telepathy", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Sunsteel Strike",
+    "field": { "isFriendGuard": true }
+  },
+  {
+    "id": "mold-breaker-ability-shield",
+    "attacker": { "name": "Excadrill", "ability": "Mold Breaker", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Rotom-Wash", "ability": "Levitate", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 }, "item": "Ability Shield" },
+    "move": "Earthquake"
+  },
+  {
+    "id": "galvanize",
+    "attacker": { "name": "Golem-Alola", "ability": "Galvanize", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Double-Edge"
+  },
+  {
+    "id": "normalize",
+    "attacker": { "name": "Delcatty", "ability": "Normalize", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Thunderbolt"
+  },
+  {
+    "id": "wonder-guard",
+    "attacker": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Shedinja", "ability": "Wonder Guard", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Earthquake"
+  },
+  {
+    "id": "wonder-guard-super-effective",
+    "attacker": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Shedinja", "ability": "Wonder Guard", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Rock Slide"
+  },
+  {
+    "id": "well-baked-body",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Dachsbun", "ability": "Well-Baked Body", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Flamethrower"
+  },
+  {
+    "id": "storm-drain",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Gastrodon", "ability": "Storm Drain", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Surf"
+  },
+  {
+    "id": "wind-rider-immunity",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Brambleghast", "ability": "Wind Rider", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Blizzard"
+  },
+  {
+    "id": "dazzling",
+    "attacker": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Bruxish", "ability": "Dazzling", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Aqua Jet"
+  },
+  {
+    "id": "triage-psychic-terrain",
+    "attacker": { "name": "Comfey", "ability": "Triage", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Draining Kiss",
+    "field": { "terrain": "Psychic" }
+  },
+  {
+    "id": "comatose-dream-eater",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Komala", "ability": "Comatose", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Dream Eater"
+  },
+  {
+    "id": "flare-boost",
+    "attacker": { "name": "Drifblim", "ability": "Flare Boost", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 }, "status": "Burned" },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Shadow Ball"
+  },
+  {
+    "id": "toxic-boost",
+    "attacker": { "name": "Zangoose", "ability": "Toxic Boost", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 }, "status": "Poisoned" },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Close Combat"
+  },
+  {
+    "id": "wind-power",
+    "attacker": { "name": "Kilowattrel", "ability": "Wind Power", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 }, "abilityOn": true },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Thunderbolt"
+  },
+  {
+    "id": "mind-s-eye",
+    "attacker": { "name": "Ursaluna-Bloodmoon", "ability": "Mind's Eye", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Gengar", "ability": "Cursed Body", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Hyper Voice"
+  },
+  {
+    "id": "tera-shell",
+    "attacker": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Terapagos-Terastal", "ability": "Tera Shell", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Close Combat"
+  },
+  {
+    "id": "neuroforce",
+    "attacker": { "name": "Ultra Necrozma", "ability": "Neuroforce", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Psychic"
+  },
+  {
+    "id": "tinted-lens",
+    "attacker": { "name": "Yanmega", "ability": "Tinted Lens", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Bug Buzz"
+  },
+  {
+    "id": "shadow-shield",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Lunala", "ability": "Shadow Shield", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Moonblast"
+  },
+  {
+    "id": "ice-scales",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Frosmoth", "ability": "Ice Scales", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Moonblast"
+  },
+  {
+    "id": "prism-armor",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Necrozma", "ability": "Prism Armor", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Shadow Ball"
+  },
+  {
+    "id": "as-one-resist-berry",
+    "attacker": { "name": "Calyrex-Shadow Rider", "ability": "As One", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Gardevoir", "ability": "Telepathy", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 }, "item": "Kasib Berry" },
+    "move": "Shadow Ball"
+  },
+  {
+    "id": "electro-drift",
+    "attacker": { "name": "Miraidon", "ability": "Hadron Engine", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Electro Drift"
+  },
+  {
+    "id": "thousand-arrows",
+    "attacker": { "name": "Zygarde", "ability": "Aura Break", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Corviknight", "ability": "Pressure", "nature": "Impish", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Thousand Arrows"
+  },
+  {
+    "id": "multi-hit-tangling-hair-and-defiant",
+    "attacker": { "name": "Kingambit", "ability": "Defiant", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Toxapex", "ability": "Tangling Hair", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Double Hit"
+  },
+  {
+    "id": "multi-hit-cotton-down-and-defiant",
+    "attacker": { "name": "Kingambit", "ability": "Defiant", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Toxapex", "ability": "Cotton Down", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Double Hit"
+  },
+  {
+    "id": "multi-hit-spicy-spray-water-veil",
+    "attacker": { "name": "Garchomp", "ability": "Water Veil", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Toxapex", "ability": "Spicy Spray", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Scale Shot",
+    "moveOverrides": { "hits": 3 }
   }
 ]

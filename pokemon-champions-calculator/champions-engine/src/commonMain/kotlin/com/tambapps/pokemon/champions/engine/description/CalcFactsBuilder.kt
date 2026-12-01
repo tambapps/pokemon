@@ -33,6 +33,7 @@ internal class CalcFactsBuilder(
   var moveBP: Double? = null
   var moveType: PokeType? = null
   var hits: Int? = null
+  var isCourseDriftSuperEffective: Boolean = false
   var defenseBoost: Int = 0
   var hp: StatInvestment? = null
   var defenseStat: StatInvestment? = null
@@ -101,6 +102,7 @@ internal class CalcFactsBuilder(
     moveBasePower = moveBP,
     moveType = moveType,
     hits = hits,
+    isCourseDriftSuperEffective = isCourseDriftSuperEffective,
     defenseBoost = defenseBoost,
     hp = hp,
     defenseStat = defenseStat,

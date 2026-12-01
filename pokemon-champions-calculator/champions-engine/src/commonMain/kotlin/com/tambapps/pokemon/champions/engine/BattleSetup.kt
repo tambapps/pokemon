@@ -15,14 +15,24 @@ internal data class PreparedBattle(val attacker: BattlePokemon, val defender: Ba
  */
 internal object BattleSetup {
 
-  // the abilities Trace can't copy, among those legal in Champions
+  // the abilities Trace can't copy
   private val UNCOPYABLE_ABILITIES = setOf(
-    Ability.DISGUISE, Ability.FORECAST, Ability.ILLUSION, Ability.IMPOSTER, Ability.RECEIVER,
-    Ability.STANCE_CHANGE, Ability.TRACE, Ability.ZERO_TO_HERO,
+    Ability.AS_ONE, Ability.BATTLE_BOND, Ability.COMATOSE, Ability.COMMANDER, Ability.DISGUISE, Ability.FLOWER_GIFT,
+    Ability.FORECAST, Ability.GULP_MISSILE, Ability.ICE_FACE, Ability.ILLUSION, Ability.IMPOSTER, Ability.MULTITYPE,
+    Ability.POWER_OF_ALCHEMY, Ability.PROTOSYNTHESIS, Ability.QUARK_DRIVE, Ability.RECEIVER, Ability.RKS_SYSTEM,
+    Ability.SCHOOLING, Ability.SHIELDS_DOWN, Ability.STANCE_CHANGE, Ability.TRACE, Ability.WONDER_GUARD, Ability.ZEN_MODE,
+    Ability.ZERO_TO_HERO,
   )
   private val INTIMIDATE_IMMUNE_ABILITIES = setOf(
-    Ability.CLEAR_BODY, Ability.WHITE_SMOKE, Ability.HYPER_CUTTER,
+    Ability.CLEAR_BODY, Ability.WHITE_SMOKE, Ability.HYPER_CUTTER, Ability.FULL_METAL_BODY,
     Ability.INNER_FOCUS, Ability.OBLIVIOUS, Ability.OWN_TEMPO, Ability.SCRAPPY,
+  )
+  // Embody Aspect's Ogerpon form, the mask it needs (none for the Teal one), and the stat it boosts
+  private val EMBODY_ASPECT_BOOSTS = mapOf(
+    "Ogerpon" to (null to BoostableStat.SPEED),
+    "Ogerpon-Wellspring" to (Item.WELLSPRING_MASK to BoostableStat.SPECIAL_DEFENSE),
+    "Ogerpon-Hearthflame" to (Item.HEARTHFLAME_MASK to BoostableStat.ATTACK),
+    "Ogerpon-Cornerstone" to (Item.CORNERSTONE_MASK to BoostableStat.DEFENSE),
   )
   private val TERRAIN_SEEDS = mapOf(
     Terrain.ELECTRIC to Item.ELECTRIC_SEED,
@@ -36,18 +46,29 @@ internal object BattleSetup {
     var p2 = trace(defender, p1)
 
     var battlefield = field
-    if (p1.resolvedAbility == Ability.CLOUD_NINE || p2.resolvedAbility == Ability.CLOUD_NINE) {
+    if (p1.resolvedAbility in WEATHER_CANCELLING_ABILITIES || p2.resolvedAbility in WEATHER_CANCELLING_ABILITIES) {
       battlefield = battlefield.copy(weather = Weather.NONE)
     }
     p1 = mimicry(forecast(p1, battlefield), battlefield)
     p2 = mimicry(forecast(p2, battlefield), battlefield)
+    p1 = boosterEnergy(p1, battlefield)
+    p2 = boosterEnergy(p2, battlefield)
     p1 = terrainSeed(p1, battlefield)
     p2 = terrainSeed(p2, battlefield)
+    p1 = swordShield(p1)
+    p2 = swordShield(p2)
+    p1 = windRider(p1, battlefield.attackerSide.hasTailwind)
+    p2 = windRider(p2, battlefield.defenderSide.hasTailwind)
 
     intimidate(p1, p2).let { (source, target) -> p1 = source; p2 = target }
     intimidate(p2, p1).let { (source, target) -> p2 = source; p1 = target }
     p2 = supersweetSyrup(p1, p2)
     p1 = supersweetSyrup(p2, p1)
+    // the source compares the stats the Pokémon came in with, before this setup's boosts (e.g. a terrain seed's)
+    p1 = download(p1, defender)
+    p2 = download(p2, attacker)
+    p1 = embodyAspect(p1)
+    p2 = embodyAspect(p2)
 
     if (p1.resolvedAbility == Ability.INFILTRATOR) {
       battlefield = battlefield.copy(
@@ -55,6 +76,47 @@ internal object BattleSetup {
       )
     }
     return PreparedBattle(weightMods(p1), weightMods(p2), battlefield)
+  }
+
+  private val WEATHER_CANCELLING_ABILITIES = setOf(Ability.CLOUD_NINE, Ability.AIR_LOCK)
+
+  /**
+   * checkParadoxAbilities: out of Sun or Electric Terrain, a Booster Energy activates Protosynthesis or Quark Drive and
+   * is consumed (but the source's manual activation, kept with the item, see [hasParadoxBoost])
+   */
+  private fun boosterEnergy(pokemon: BattlePokemon, field: Battlefield): BattlePokemon {
+    val boostedByField = (pokemon.resolvedAbility == Ability.PROTOSYNTHESIS && field.weather == Weather.SUN) ||
+      (pokemon.resolvedAbility == Ability.QUARK_DRIVE && field.terrain == Terrain.ELECTRIC)
+    val usesIt = (pokemon.resolvedAbility == Ability.PROTOSYNTHESIS || pokemon.resolvedAbility == Ability.QUARK_DRIVE) &&
+      !boostedByField && pokemon.effectiveItem == Item.BOOSTER_ENERGY
+    return if (usesIt) pokemon.copy(item = null, abilityIsActive = true) else pokemon
+  }
+
+  // checkSwordShield: whatever the ability's toggle, which only matters in Gen 9
+  private fun swordShield(pokemon: BattlePokemon): BattlePokemon = when (pokemon.resolvedAbility) {
+    Ability.INTREPID_SWORD -> pokemon.withBoost(BoostableStat.ATTACK, pokemon.boosts.attack + 1)
+    Ability.DAUNTLESS_SHIELD -> pokemon.withBoost(BoostableStat.DEFENSE, pokemon.boosts.defense + 1)
+    else -> pokemon
+  }
+
+  private fun windRider(pokemon: BattlePokemon, hasTailwind: Boolean): BattlePokemon =
+    if (pokemon.resolvedAbility == Ability.WIND_RIDER && hasTailwind) pokemon.withBoost(BoostableStat.ATTACK, pokemon.boosts.attack + 1) else pokemon
+
+  // checkDownload: +1 SpA against a target whose SpD isn't above its Def, else +1 Atk
+  private fun download(source: BattlePokemon, target: BattlePokemon): BattlePokemon {
+    if (source.resolvedAbility != Ability.DOWNLOAD) return source
+    return if (target.boostedStat(BoostableStat.SPECIAL_DEFENSE) <= target.boostedStat(BoostableStat.DEFENSE)) {
+      source.withBoost(BoostableStat.SPECIAL_ATTACK, source.boosts.specialAttack + 1)
+    } else {
+      source.withBoost(BoostableStat.ATTACK, source.boosts.attack + 1)
+    }
+  }
+
+  private fun embodyAspect(pokemon: BattlePokemon): BattlePokemon {
+    if (pokemon.resolvedAbility != Ability.EMBODY_ASPECT) return pokemon
+    val (mask, stat) = EMBODY_ASPECT_BOOSTS[pokemon.species.name.value] ?: return pokemon
+    if (mask != null && pokemon.effectiveItem != mask) return pokemon
+    return pokemon.withBoost(stat, pokemon.boosts[stat] + 1)
   }
 
   private fun trace(source: BattlePokemon, target: BattlePokemon): BattlePokemon {
@@ -99,13 +161,14 @@ internal object BattleSetup {
     var intimidator = source
     var intimidated = target
     val attack = target.boosts.attack
-    when (target.resolvedAbility) {
-      Ability.CONTRARY, Ability.GUARD_DOG -> intimidated = intimidated.withBoost(BoostableStat.ATTACK, attack + 1)
-      in INTIMIDATE_IMMUNE_ABILITIES -> Unit
-      Ability.MIRROR_ARMOR -> intimidator = intimidator.withBoost(BoostableStat.ATTACK, source.boosts.attack - 1)
+    val simpleFactor = if (target.resolvedAbility == Ability.SIMPLE) 2 else 1
+    when {
+      target.resolvedAbility == Ability.CONTRARY || target.resolvedAbility == Ability.GUARD_DOG ->
+        intimidated = intimidated.withBoost(BoostableStat.ATTACK, attack + 1)
+      target.resolvedAbility in INTIMIDATE_IMMUNE_ABILITIES || target.effectiveItem == Item.CLEAR_AMULET -> Unit
+      target.resolvedAbility == Ability.MIRROR_ARMOR -> intimidator = intimidator.withBoost(BoostableStat.ATTACK, source.boosts.attack - 1)
       else -> {
-        val drop = if (target.resolvedAbility == Ability.SIMPLE) 2 else 1
-        intimidated = intimidated.withBoost(BoostableStat.ATTACK, attack - drop)
+        intimidated = intimidated.withBoost(BoostableStat.ATTACK, attack - simpleFactor)
         if (target.resolvedAbility == Ability.DEFIANT) {
           intimidated = intimidated.withBoost(BoostableStat.ATTACK, intimidated.boosts.attack + 2)
         } else if (target.resolvedAbility == Ability.COMPETITIVE) {
@@ -113,7 +176,11 @@ internal object BattleSetup {
         }
       }
     }
-    if (target.resolvedAbility == Ability.RATTLED) {
+    // consumed
+    if (target.effectiveItem == Item.ADRENALINE_ORB && target.resolvedAbility != Ability.MIRROR_ARMOR) {
+      intimidated = intimidated.withBoost(BoostableStat.SPEED, intimidated.boosts.speed + simpleFactor).copy(item = null)
+    }
+    if (target.resolvedAbility == Ability.RATTLED && target.effectiveItem != Item.CLEAR_AMULET) {
       intimidated = intimidated.withBoost(BoostableStat.SPEED, intimidated.boosts.speed + 1)
     }
     return intimidator to intimidated

@@ -2,13 +2,16 @@ package com.tambapps.pokemon
 
 /*
  * Non-legacy system (level 50)
- * HP    = base + statPoints + 75
+ * HP    = base + statPoints + 75, but always 1 for a base of 1 (Shedinja)
  * Other = floor(nature × (base + statPoints + 20))
  */
 internal fun computeHpStat(
   base: Int,
   statPoints: Int,
-) = base + statPoints + 75
+) = when {
+  base > 1 -> base + statPoints + 75
+  else -> 1
+}
 
 internal fun computeStat(
   stat: Stat,
