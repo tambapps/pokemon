@@ -61,8 +61,11 @@ data class BattlePokemon(
   val maxHp: Int get() = stats.hp
   val hp: Int get() = currentHp ?: maxHp
 
-  /** [resolvedItem], unless Klutz is suppressing it -- Klutz disables essentially every held item effect. */
-  val effectiveItem: Item? get() = if (resolvedAbility == Ability.KLUTZ) null else resolvedItem
+  /**
+   * [resolvedItem], unless Klutz is suppressing it -- Klutz disables essentially every held item effect, but the
+   * speed-halving Macho Brace and Power items' (the source's checkKlutz keeps them).
+   */
+  val effectiveItem: Item? get() = if (resolvedAbility == Ability.KLUTZ && resolvedItem !in KLUTZ_PROOF_ITEMS) null else resolvedItem
 
   /**
    * Whether it holds an item as far as the source calculator is concerned: its checkKlutz replaces a Klutz Pokemon's
@@ -75,3 +78,8 @@ data class BattlePokemon(
   /** The stat as boosted by [boosts]; HP has no boost stages, so it is not offered here. */
   fun boostedStat(stat: BoostableStat): Int = applyBoostStage(stats[stat.toStat()], boosts[stat])
 }
+
+/** The speed-halving items Klutz doesn't suppress: the source's checkKlutz keeps them. */
+internal val KLUTZ_PROOF_ITEMS = setOf(
+  Item.MACHO_BRACE, Item.POWER_ANKLET, Item.POWER_BAND, Item.POWER_BELT, Item.POWER_BRACER, Item.POWER_LENS, Item.POWER_WEIGHT,
+)

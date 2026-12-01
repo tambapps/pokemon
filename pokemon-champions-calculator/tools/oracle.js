@@ -75,7 +75,9 @@ load('damage_MASTER.js');
 load('damage_SV.js');
 load('ko_chance.js');
 
-const { POKEDEX_CHAMPIONS, MOVES_CHAMPIONS, NATURES, STATS_GSC, TYPE_CHART_SV } = sandbox;
+// the calculator's natdex Champions data (its dex switch), like the port's: the Pokémon, moves and items not legal yet
+// too, the legal ones being the same
+const { POKEDEX_ZA_NATDEX: POKEDEX_CHAMPIONS, MOVES_CHAMPIONS_NATDEX: MOVES_CHAMPIONS, NATURES, STATS_GSC, TYPE_CHART_SV } = sandbox;
 sandbox.STATS = STATS_GSC;
 sandbox.typeChart = TYPE_CHART_SV;
 // Needed by additionalDamageCalcs (Parental Bond, multi-hit moves, Multiscale-breaks...), which

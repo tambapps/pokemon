@@ -27,6 +27,8 @@ data class PokemonSpecies(
   val isAlternateForm: Boolean,
   /** The mega stone to hold to mega evolve into this species, if it is a mega. */
   val megaStone: ItemName?,
+  /** Whether it can still evolve, which Eviolite needs (e.g. Porygon2, Dusclops). */
+  val canEvolve: Boolean = false,
 ) {
   fun hasType(type: PokeType): Boolean = type == primaryType || type == secondaryType
 }

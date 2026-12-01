@@ -12,15 +12,17 @@ same way `pokemon-sd:pokemon-sd-replay-parser` is.
 ## Modules
 
 - **champions-data** — Pokémon/move/type/nature definitions for the
-  Champions format, plus the `Ability` and `Item` enums (216 and 166
+  Champions format, plus the `Ability` and `Item` enums (216 and 330
   entries). Generated from `POKEDEX_ZA_NATDEX` / `MOVES_CHAMPIONS_NATDEX` /
-  `TYPE_CHART_SV` / `ABILITIES_CHAMPIONS` / `ITEMS_CHAMPIONS` by
-  [`tools/generate_data.js`](tools/generate_data.js). The species and moves
-  are the calculator's "natdex" Champions data, not only the ones legal
-  today: a Regulation legalizing more of them (e.g. Mega Darkrai) then needs
-  no new version, which ones a Regulation allows being up to the app. The
-  `Ability`/`Item` enums stay the legal ones, the only ones the engine
-  implements. Kept separate from
+  `TYPE_CHART_SV` / `ABILITIES_CHAMPIONS` / `ITEMS_ZA_NATDEX` by
+  [`tools/generate_data.js`](tools/generate_data.js). The species, moves and
+  items are the calculator's "natdex" Champions data, not only the ones legal
+  today: a Regulation legalizing more of them (e.g. Mega Darkrai, Choice
+  Band) then needs no new version, which ones a Regulation allows being up
+  to the app. The items leave out the Z-Crystals; the engine implements the
+  effects the source gives to the ones not in Champions yet (Choice
+  Band/Specs, Assault Vest, Eviolite, Plates, Incenses...). The `Ability`
+  enum stays the legal ones, the only ones the engine implements. Kept separate from
   the engine because this data changes with every Regulation update,
   independently of the (much more stable) damage formula. Depends on
   `pokemon-core` for `PokemonName`, `MoveName`, `PokeType`, `PokeStats`,
@@ -165,7 +167,8 @@ Two layers of tests, for two different jobs:
   [`DamageCalculatorCrossValidationTest`](champions-engine/src/commonTest/kotlin/com/tambapps/pokemon/champions/engine/DamageCalculatorCrossValidationTest.kt),
   [`SourceParityCrossValidationTest`](champions-engine/src/commonTest/kotlin/com/tambapps/pokemon/champions/engine/SourceParityCrossValidationTest.kt),
   [`KoChanceCrossValidationTest`](champions-engine/src/commonTest/kotlin/com/tambapps/pokemon/champions/engine/KoChanceCrossValidationTest.kt)
-  and [`DamageCalculatorTest`](champions-engine/src/commonTest/kotlin/com/tambapps/pokemon/champions/engine/DamageCalculatorTest.kt).
+  [`ItemsCrossValidationTest`](champions-engine/src/commonTest/kotlin/com/tambapps/pokemon/champions/engine/ItemsCrossValidationTest.kt)
+  (the items not in Champions yet) and [`DamageCalculatorTest`](champions-engine/src/commonTest/kotlin/com/tambapps/pokemon/champions/engine/DamageCalculatorTest.kt).
   Every scenario asserts the exact description and KO chance texts, never
   hand-written ones, and every hit of a multi-hit move. The `ko-` scenarios
   cover every hazard, end-of-turn effect and restoring berry case of the KO chance.
@@ -238,7 +241,7 @@ what the real calculator would compute, not a reimplementation of it.
      when over the JVM's 64 KB limit of a string constant. Inert JSON text
      at this point, nothing more.
    - `Ability.kt` / `Item.kt` — one enum constant per Champions-legal
-     ability/item name, plus their `.from(AbilityName)`/`.from(ItemName)`
+     ability name / natdex item name, plus their `.from(AbilityName)`/`.from(ItemName)`
      resolvers and doc comments.
 4. The JSON blobs become real objects through hand-written (*not*
    generated) code sitting next to them — `SpeciesDex.kt`/`MoveDex.kt`/

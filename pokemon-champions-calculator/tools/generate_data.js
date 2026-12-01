@@ -56,13 +56,17 @@ for (const f of ['pokedex.js', 'stat_data.js', 'type_data.js', 'nature_data.js',
 // The species and moves are the source's "natdex" Champions data (its dex switch), not only the ones legal today: a
 // regulation legalizing more of them (e.g. the Megas of Darkrai, Zeraora...) then needs no new version. The source
 // builds its Champions dex and moves by picking from these, so the legal ones are the same. Which species and moves a
-// regulation allows is up to the app. The Ability/Item enums stay the legal ones: the engine only implements those.
+// regulation allows is up to the app. The items are the natdex ones too, the engine implementing the effects the source
+// gives them (e.g. Choice Band); the Ability enum stays the legal ones.
 const {
   POKEDEX_ZA_NATDEX: POKEDEX_CHAMPIONS,
   MOVES_CHAMPIONS_NATDEX: MOVES_CHAMPIONS,
-  ITEMS_ZA_NATDEX: MEGA_STONE_ITEMS,
-  ITEMS_CHAMPIONS, ABILITIES_CHAMPIONS, TYPE_CHART_SV, MEGA_STONE_USER_LOOKUP,
+  ITEMS_ZA_NATDEX: NATDEX_ITEMS,
+  ABILITIES_CHAMPIONS, TYPE_CHART_SV, MEGA_STONE_USER_LOOKUP,
 } = sandbox;
+const MEGA_STONE_ITEMS = NATDEX_ITEMS;
+// the Z-Crystals of the natdex items, not in Champions (no Z-Moves)
+const ITEMS = [...new Set(NATDEX_ITEMS)].filter((item) => !/ium Z$/.test(item));
 
 // --- mega stones: the source only maps a stone to the base species using it (Charizardite X ->
 // Charizard); which mega form it triggers is decided by its suffix, the same way the calculator's
@@ -116,6 +120,8 @@ for (const [name, mon] of Object.entries(POKEDEX_CHAMPIONS)) {
   };
   if (mon.formes) entry.forms = mon.formes;
   if (mon.isAlternateForme) entry.isAlternateForm = true;
+  // for Eviolite
+  if (mon.canEvolve) entry.canEvolve = true;
   if (name.startsWith('Mega ')) {
     if (!(name in baseSpeciesOfForm)) throw new Error(`mega "${name}" isn't a form of any species`);
     if (!STONELESS_MEGAS.has(name)) entry.megaStone = megaStoneOf(name, baseSpeciesOfForm[name]);
@@ -218,7 +224,7 @@ function writeEnum(fileName, className, wrapperType, names, doc, sentinel) {
   const fromReturnType = sentinel ? className : `${className}?`;
   const fromDoc = sentinel
     ? `Resolves a general-purpose [${wrapperType}] to this closed set. Anything not legal in Champions (including an empty/unset name) resolves to [${sentinel.id}].`
-    : `Resolves a general-purpose [${wrapperType}] to this closed set, or null if it isn't legal in Champions.`;
+    : `Resolves a general-purpose [${wrapperType}] to this closed set, or null if it isn't one of them.`;
   const content = `package com.tambapps.pokemon.champions.data
 
 import com.tambapps.pokemon.${wrapperType}
@@ -257,7 +263,9 @@ const abilityDoc = `/**
  * as "no special ability" -- by design, not by accident.
  */`;
 const itemDoc = `/**
- * Every held item legal in the Champions format, as a closed enum.
+ * Every held item of the Champions format, the ones not legal yet included (the source calculator's natdex items, but
+ * the Z-Crystals), as a closed enum: a regulation legalizing one needs no new version, the engine implementing the
+ * effects the source calculator gives them (e.g. Choice Band).
  *
  * Everywhere else in this project, a held item is an [com.tambapps.pokemon.ItemName]: a
  * normalized wrapper around whatever string a pokepaste or replay log happens to contain,
@@ -274,13 +282,13 @@ writeEnum('Ability.kt', 'Ability', 'AbilityName', [...ABILITIES_CHAMPIONS].sort(
   id: 'NO_ABILITY',
   comment: 'Every Pokemon has some ability; this stands in for one this engine doesn\'t recognize (unset, a typo, or a name Champions doesn\'t currently support) so the field never needs to be null.',
 });
-writeEnum('Item.kt', 'Item', 'ItemName', [...ITEMS_CHAMPIONS].sort(), itemDoc);
+writeEnum('Item.kt', 'Item', 'ItemName', [...ITEMS].sort(), itemDoc);
 
 console.log('species:', Object.keys(species).length);
 if (megasWithUnknownAbility.length) console.log("megas with their base species' ability, theirs being unknown:", megasWithUnknownAbility.join(', '));
 console.log('moves:', Object.keys(moves).length);
 console.log('abilities:', ABILITIES_CHAMPIONS.length);
-console.log('items:', ITEMS_CHAMPIONS.length);
+console.log('items:', ITEMS.length);
 console.log('type chart attacking types:', Object.keys(typeChart).length);
 console.log('\nRegenerated. Re-run ./gradlew build and check for new compile errors --');
 console.log('an unresolved Ability/Item reference means a mechanic the engine implements');

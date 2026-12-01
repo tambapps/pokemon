@@ -42,13 +42,28 @@ internal object AttackStatMods {
       mods.add(it)
       facts.attackerAbility(attacker.resolvedAbility)
     }
-    itemDoubleMod(attacker)?.let {
+    itemMod(attacker, category)?.let {
       mods.add(it)
       facts.attackerItem(attacker.effectiveItem)
     }
 
     return mods
   }
+
+  /** The 2x items, else the 1.5x ones (Soul Dew's is only before Gen 7: a 1.2x base power boost since, see BasePowerMods) */
+  private fun itemMod(attacker: BattlePokemon, category: MoveCategory): Int? {
+    val item = attacker.effectiveItem
+    val species = attacker.species.name.value
+    val doubles = (item == Item.THICK_CLUB && species in THICK_CLUB_USERS && category == MoveCategory.PHYSICAL) ||
+      (item == Item.DEEP_SEA_TOOTH && species == "Clamperl" && category == MoveCategory.SPECIAL) ||
+      (item == Item.LIGHT_BALL && (species == "Pikachu" || species == "Pikachu-Gmax"))
+    if (doubles) return 0x2000
+    val oneAndHalf = (item == Item.CHOICE_BAND && category == MoveCategory.PHYSICAL) ||
+      (item == Item.CHOICE_SPECS && category == MoveCategory.SPECIAL)
+    return if (oneAndHalf) 0x1800 else null
+  }
+
+  private val THICK_CLUB_USERS = setOf("Cubone", "Marowak", "Marowak-Alola")
 
   private fun offensiveOneAndHalfMod(move: Move, effectiveType: PokeType, attacker: BattlePokemon, category: MoveCategory): Int? {
     val belowThirdHp = attacker.hp <= attacker.maxHp / 3
@@ -82,10 +97,5 @@ internal object AttackStatMods {
       ((attacker.resolvedAbility == Ability.HUGE_POWER || attacker.resolvedAbility == Ability.PURE_POWER) && category == MoveCategory.PHYSICAL) ||
       (attacker.resolvedAbility == Ability.STAKEOUT && attacker.abilityIsActive)
     return if (qualifies) 0x2000 else null
-  }
-
-  private fun itemDoubleMod(attacker: BattlePokemon): Int? {
-    val isPikachu = attacker.species.name.value == "Pikachu" || attacker.species.name.value == "Pikachu-Gmax"
-    return if (attacker.effectiveItem == Item.LIGHT_BALL && isPikachu) 0x2000 else null
   }
 }

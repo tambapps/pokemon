@@ -25,6 +25,7 @@ private data class SpeciesDto(
   val forms: List<String> = emptyList(),
   val isAlternateForm: Boolean = false,
   val megaStone: String? = null,
+  val canEvolve: Boolean = false,
 )
 
 /**
@@ -43,6 +44,7 @@ internal val ALL_SPECIES: Map<String, PokemonSpecies> by lazy {
       forms = dto.forms.map(::PokemonName),
       isAlternateForm = dto.isAlternateForm,
       megaStone = dto.megaStone?.let(::ItemName),
+      canEvolve = dto.canEvolve,
     )
   }
 }

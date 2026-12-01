@@ -3,7 +3,7 @@ package com.tambapps.pokemon.champions.engine
 import com.tambapps.pokemon.champions.data.Ability
 import com.tambapps.pokemon.champions.data.Item
 
-/** Ported from getFinalSpeed in NCP-VGC-Damage-Calculator, scoped to abilities/items legal in Champions. */
+/** Ported from getFinalSpeed in NCP-VGC-Damage-Calculator, scoped to the abilities of Champions and the items of its natdex data. */
 object SpeedCalculator {
 
   fun effectiveSpeed(pokemon: BattlePokemon, field: Battlefield, isAttackerSide: Boolean): Int {
@@ -11,7 +11,7 @@ object SpeedCalculator {
     val side = if (isAttackerSide) field.attackerSide else field.defenderSide
 
     var multiplier = 1.0
-    multiplier *= itemSpeedMultiplier(pokemon.effectiveItem)
+    multiplier *= itemSpeedMultiplier(pokemon)
     multiplier *= abilitySpeedMultiplier(pokemon, field)
     if (side.hasTailwind) multiplier *= 2.0
 
@@ -24,10 +24,15 @@ object SpeedCalculator {
     return speed.coerceAtMost(10000)
   }
 
-  private fun itemSpeedMultiplier(item: Item?): Double = when (item) {
-    Item.CHOICE_SCARF -> 1.5
-    Item.IRON_BALL -> 0.5
-    else -> 1.0
+  private fun itemSpeedMultiplier(pokemon: BattlePokemon): Double {
+    val item = pokemon.effectiveItem
+    return when {
+      item == Item.CHOICE_SCARF -> 1.5
+      // Macho Brace and the Power items even with Klutz (see KLUTZ_PROOF_ITEMS)
+      item == Item.IRON_BALL || item in KLUTZ_PROOF_ITEMS -> 0.5
+      item == Item.QUICK_POWDER && pokemon.species.name.value == "Ditto" -> 2.0
+      else -> 1.0
+    }
   }
 
   private fun abilitySpeedMultiplier(pokemon: BattlePokemon, field: Battlefield): Double = when {

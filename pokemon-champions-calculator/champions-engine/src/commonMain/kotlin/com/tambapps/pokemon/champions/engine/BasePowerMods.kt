@@ -183,6 +183,7 @@ internal object BasePowerMods {
       item == Item.MUSCLE_BAND && effectiveCategory == MoveCategory.PHYSICAL -> 0x1199
       item == Item.WISE_GLASSES && effectiveCategory == MoveCategory.SPECIAL -> 0x1199
       boostsType(item, effectiveType) -> 0x1333
+      boostsTypeAsLegendaryItem(item, attacker.species.name.value, effectiveType) -> 0x1333
       item == Item.NORMAL_GEM && effectiveType == PokeType.NORMAL -> 0x14CD
       else -> null
     }

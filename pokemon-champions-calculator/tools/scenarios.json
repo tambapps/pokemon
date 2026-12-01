@@ -2141,5 +2141,143 @@
     "attacker": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
     "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
     "move": "Sheer Cold"
+  },
+  {
+    "id": "choice-band",
+    "attacker": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 }, "item": "Choice Band" },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Earthquake"
+  },
+  {
+    "id": "choice-band-special-move",
+    "attacker": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 }, "item": "Choice Band" },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Draco Meteor"
+  },
+  {
+    "id": "choice-specs",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "item": "Choice Specs", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Moonblast"
+  },
+  {
+    "id": "assault-vest",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 }, "item": "Assault Vest" },
+    "move": "Moonblast"
+  },
+  {
+    "id": "assault-vest-physical-move",
+    "attacker": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "item": "Assault Vest", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Earthquake"
+  },
+  {
+    "id": "eviolite",
+    "attacker": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Porygon2", "ability": "Analytic", "item": "Eviolite", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Earthquake"
+  },
+  {
+    "id": "eviolite-fully-evolved",
+    "attacker": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "item": "Eviolite", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Earthquake"
+  },
+  {
+    "id": "thick-club",
+    "attacker": { "name": "Marowak-Alola", "ability": "Rock Head", "item": "Thick Club", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Shadow Bone"
+  },
+  {
+    "id": "deep-sea-tooth",
+    "attacker": { "name": "Clamperl", "ability": "Shell Armor", "item": "Deep Sea Tooth", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Surf"
+  },
+  {
+    "id": "deep-sea-scale",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Clamperl", "ability": "Shell Armor", "item": "Deep Sea Scale", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Moonblast"
+  },
+  {
+    "id": "metal-powder",
+    "attacker": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Ditto", "ability": "Limber", "item": "Metal Powder", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Earthquake"
+  },
+  {
+    "id": "power-weight-gyro-ball",
+    "attacker": { "name": "Toxapex", "ability": "Merciless", "item": "Power Weight", "nature": "Relaxed", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 0 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Jolly", "statPoints": { "hp": 20, "at": 20, "df": 6, "sa": 0, "sd": 6, "sp": 14 } },
+    "move": "Gyro Ball"
+  },
+  {
+    "id": "klutz-power-weight-gyro-ball",
+    "attacker": { "name": "Toxapex", "ability": "Klutz", "item": "Power Weight", "nature": "Relaxed", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 0 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Jolly", "statPoints": { "hp": 20, "at": 20, "df": 6, "sa": 0, "sd": 6, "sp": 14 } },
+    "move": "Gyro Ball"
+  },
+  {
+    "id": "quick-powder-electro-ball",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Ditto", "ability": "Limber", "item": "Quick Powder", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Electro Ball"
+  },
+  {
+    "id": "pixie-plate",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "item": "Pixie Plate", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Moonblast"
+  },
+  {
+    "id": "sea-incense",
+    "attacker": { "name": "Gardevoir", "ability": "Telepathy", "item": "Sea Incense", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Surf"
+  },
+  {
+    "id": "rock-incense",
+    "attacker": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 }, "item": "Rock Incense" },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Rock Slide"
+  },
+  {
+    "id": "adamant-orb",
+    "attacker": { "name": "Dialga", "ability": "Pressure", "item": "Adamant Orb", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Draco Meteor"
+  },
+  {
+    "id": "adamant-orb-on-palkia",
+    "attacker": { "name": "Palkia", "ability": "Pressure", "item": "Adamant Orb", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Spacial Rend"
+  },
+  {
+    "id": "lustrous-orb-on-dialga",
+    "attacker": { "name": "Dialga", "ability": "Pressure", "item": "Lustrous Orb", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Draco Meteor"
+  },
+  {
+    "id": "griseous-orb",
+    "attacker": { "name": "Giratina", "ability": "Pressure", "item": "Griseous Orb", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Shadow Ball"
+  },
+  {
+    "id": "griseous-core",
+    "attacker": { "name": "Giratina-Origin", "ability": "Levitate", "item": "Griseous Core", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Draco Meteor"
+  },
+  {
+    "id": "soul-dew",
+    "attacker": { "name": "Latios", "ability": "Levitate", "item": "Soul Dew", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "move": "Draco Meteor"
   }
 ]
