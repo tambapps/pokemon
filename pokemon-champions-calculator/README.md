@@ -13,9 +13,14 @@ same way `pokemon-sd:pokemon-sd-replay-parser` is.
 
 - **champions-data** — Pokémon/move/type/nature definitions for the
   Champions format, plus the `Ability` and `Item` enums (216 and 166
-  entries). Generated from `POKEDEX_CHAMPIONS` / `MOVES_CHAMPIONS` /
+  entries). Generated from `POKEDEX_ZA_NATDEX` / `MOVES_CHAMPIONS_NATDEX` /
   `TYPE_CHART_SV` / `ABILITIES_CHAMPIONS` / `ITEMS_CHAMPIONS` by
-  [`tools/generate_data.js`](tools/generate_data.js) — kept separate from
+  [`tools/generate_data.js`](tools/generate_data.js). The species and moves
+  are the calculator's "natdex" Champions data, not only the ones legal
+  today: a Regulation legalizing more of them (e.g. Mega Darkrai) then needs
+  no new version, which ones a Regulation allows being up to the app. The
+  `Ability`/`Item` enums stay the legal ones, the only ones the engine
+  implements. Kept separate from
   the engine because this data changes with every Regulation update,
   independently of the (much more stable) damage formula. Depends on
   `pokemon-core` for `PokemonName`, `MoveName`, `PokeType`, `PokeStats`,
@@ -215,17 +220,23 @@ what the real calculator would compute, not a reimplementation of it.
 1. Loads `pokedex.js`, `move_data.js`, `item_data.js`, `ability_data.js`,
    `type_data.js`, `stat_data.js`, `nature_data.js` in a sandbox (a stubbed
    `$`/`localStorage` so the unmodified JS runs), then reads the resulting
-   `POKEDEX_CHAMPIONS` / `MOVES_CHAMPIONS` / `ABILITIES_CHAMPIONS` /
+   `POKEDEX_ZA_NATDEX` / `MOVES_CHAMPIONS_NATDEX` / `ABILITIES_CHAMPIONS` /
    `ITEMS_CHAMPIONS` / `TYPE_CHART_SV` objects — the same ones the
-   calculator's own UI uses.
+   calculator's own UI uses, in its "natdex" mode for the species and moves
+   (its `POKEDEX_CHAMPIONS` / `MOVES_CHAMPIONS` are picked from them, so the
+   legal ones are identical).
 2. Strips each entry down to only what the damage engine reads (a move
    keeps `bp`/`type`/`category`/`makesContact`/... not accuracy or PP),
-   drops one known UI-only placeholder move, and normalizes `hitRange` to
-   always be `[min, max]`.
+   drops one known UI-only placeholder move and the Z-Moves/Max Moves, and
+   normalizes `hitRange` to always be `[min, max]`. The Megas whose ability
+   isn't known yet (no `ab` in the source) get their base species' one,
+   listed in the script's output.
 3. Writes two kinds of Kotlin source:
    - `generated/SpeciesJson.kt` / `MoveJson.kt` / `TypeChartJson.kt` — the
      stripped data, minified, embedded as `internal const val ...: String
-     = """{...}"""`. Inert JSON text at this point, nothing more.
+     = """{...}"""`, split in several constants joined at the first access
+     when over the JVM's 64 KB limit of a string constant. Inert JSON text
+     at this point, nothing more.
    - `Ability.kt` / `Item.kt` — one enum constant per Champions-legal
      ability/item name, plus their `.from(AbilityName)`/`.from(ItemName)`
      resolvers and doc comments.

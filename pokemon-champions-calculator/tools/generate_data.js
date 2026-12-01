@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Regenerates every generated file under champions-data from the real
-// NCP-VGC-Damage-Calculator source: the Champions-scoped species/move/type-chart
-// data (embedded as JSON string constants) and the Ability/Item enums.
+// NCP-VGC-Damage-Calculator source: the Champions species/move/type-chart data,
+// natdex included (embedded as JSON string constants), and the Ability/Item enums.
 //
 // Usage: node tools/generate_data.js [path-to-NCP-VGC-Damage-Calculator]
 // Defaults to ../../../NCP-VGC-Damage-Calculator relative to this file, i.e. a
@@ -53,7 +53,16 @@ for (const f of ['pokedex.js', 'stat_data.js', 'type_data.js', 'nature_data.js',
   load(f);
 }
 
-const { POKEDEX_CHAMPIONS, MOVES_CHAMPIONS, ITEMS_CHAMPIONS, ABILITIES_CHAMPIONS, TYPE_CHART_SV, MEGA_STONE_USER_LOOKUP } = sandbox;
+// The species and moves are the source's "natdex" Champions data (its dex switch), not only the ones legal today: a
+// regulation legalizing more of them (e.g. the Megas of Darkrai, Zeraora...) then needs no new version. The source
+// builds its Champions dex and moves by picking from these, so the legal ones are the same. Which species and moves a
+// regulation allows is up to the app. The Ability/Item enums stay the legal ones: the engine only implements those.
+const {
+  POKEDEX_ZA_NATDEX: POKEDEX_CHAMPIONS,
+  MOVES_CHAMPIONS_NATDEX: MOVES_CHAMPIONS,
+  ITEMS_ZA_NATDEX: MEGA_STONE_ITEMS,
+  ITEMS_CHAMPIONS, ABILITIES_CHAMPIONS, TYPE_CHART_SV, MEGA_STONE_USER_LOOKUP,
+} = sandbox;
 
 // --- mega stones: the source only maps a stone to the base species using it (Charizardite X ->
 // Charizard); which mega form it triggers is decided by its suffix, the same way the calculator's
@@ -61,7 +70,7 @@ const { POKEDEX_CHAMPIONS, MOVES_CHAMPIONS, ITEMS_CHAMPIONS, ABILITIES_CHAMPIONS
 const MEGA_SUFFIX = / ([XYZ])$/;
 function megaStoneOf(megaFormName, baseSpeciesName) {
   const formSuffix = (megaFormName.match(MEGA_SUFFIX) || [])[1];
-  const stones = ITEMS_CHAMPIONS.filter((item) => {
+  const stones = MEGA_STONE_ITEMS.filter((item) => {
     const users = MEGA_STONE_USER_LOOKUP[item];
     if (!users || ![].concat(users).includes(baseSpeciesName)) return false;
     return (item.match(MEGA_SUFFIX) || [])[1] === formSuffix;
@@ -79,6 +88,8 @@ function megaStoneOf(megaFormName, baseSpeciesName) {
 // "formes" lists the forms a species switches between in battle (megas, Aegislash's stances);
 // "isAlternateForme" marks the entries that only exist as another species' form. Regional forms,
 // Rotom appliances etc. are separate species, not forms, the same way the calculator lists them. ---
+// the Megas evolving without a stone (Rayquaza: with Dragon Ascent)
+const STONELESS_MEGAS = new Set(['Mega Rayquaza']);
 const baseSpeciesOfForm = {};
 for (const [name, mon] of Object.entries(POKEDEX_CHAMPIONS)) {
   for (const form of mon.formes || []) {
@@ -88,19 +99,26 @@ for (const [name, mon] of Object.entries(POKEDEX_CHAMPIONS)) {
   }
 }
 const species = {};
+// the Megas whose ability isn't known yet: the source gives them none, they get their base species' meanwhile
+const megasWithUnknownAbility = [];
 for (const [name, mon] of Object.entries(POKEDEX_CHAMPIONS)) {
-  if (mon.ab === undefined) throw new Error(`species "${name}" has no default ability ("ab")`);
+  let defaultAbility = mon.ab;
+  if (defaultAbility === undefined && name.startsWith('Mega ') && POKEDEX_CHAMPIONS[baseSpeciesOfForm[name]]?.ab !== undefined) {
+    defaultAbility = POKEDEX_CHAMPIONS[baseSpeciesOfForm[name]].ab;
+    megasWithUnknownAbility.push(name);
+  }
+  if (defaultAbility === undefined) throw new Error(`species "${name}" has no default ability ("ab")`);
   const entry = {
     types: [mon.t1, mon.t2].filter(Boolean),
     baseStats: { hp: mon.bs.hp, atk: mon.bs.at, def: mon.bs.df, spa: mon.bs.sa, spd: mon.bs.sd, spe: mon.bs.sp },
     weightKg: mon.w,
-    defaultAbility: mon.ab,
+    defaultAbility,
   };
   if (mon.formes) entry.forms = mon.formes;
   if (mon.isAlternateForme) entry.isAlternateForm = true;
   if (name.startsWith('Mega ')) {
     if (!(name in baseSpeciesOfForm)) throw new Error(`mega "${name}" isn't a form of any species`);
-    entry.megaStone = megaStoneOf(name, baseSpeciesOfForm[name]);
+    if (!STONELESS_MEGAS.has(name)) entry.megaStone = megaStoneOf(name, baseSpeciesOfForm[name]);
   }
   species[name] = entry;
 }
@@ -120,6 +138,8 @@ const MOVE_FIELDS = [
 const moves = {};
 for (const [name, mv] of Object.entries(MOVES_CHAMPIONS)) {
   if (NON_MOVES.has(name)) continue;
+  // the Z-Moves and Max Moves of the natdex data, not in Champions: the generic ones have no category
+  if (mv.category === undefined || mv.isSignatureZ) continue;
   const out = {};
   for (const f of MOVE_FIELDS) if (mv[f] !== undefined) out[f] = mv[f];
   // hitRange is either a plain number (a fixed hit count) or a [min, max] pair upstream;
@@ -137,13 +157,34 @@ for (const atk of REAL_TYPES) {
   for (const def of REAL_TYPES) typeChart[atk][def] = TYPE_CHART_SV[atk][def];
 }
 
+// The JVM limits a string constant to 65535 bytes (in modified UTF-8): a bigger JSON is split into several constants,
+// joined at the first access
+const MAX_CONST_BYTES = 60000;
+function splitForConstants(json) {
+  const parts = [];
+  let start = 0;
+  while (start < json.length) {
+    let end = Math.min(json.length, start + MAX_CONST_BYTES);
+    // a non-ASCII character taking more than a byte: cut earlier
+    while (Buffer.byteLength(json.slice(start, end)) > MAX_CONST_BYTES) end -= 1000;
+    parts.push(json.slice(start, end));
+    start = end;
+  }
+  return parts;
+}
 function writeJsonConst(fileName, constName, value) {
-  const json = JSON.stringify(value).replace(/\$/g, "${'$'}");
+  const escape = (json) => json.replace(/\$/g, "${'$'}");
+  const parts = splitForConstants(JSON.stringify(value));
+  const declarations = parts.length === 1
+    ? `internal const val ${constName}: String = """${escape(parts[0])}"""`
+    : parts.map((part, i) => `private const val ${constName}_${i}: String = """${escape(part)}"""`).join('\n\n')
+      // joined at runtime: a concatenation of constants would be folded back into a single one
+      + `\n\ninternal val ${constName}: String get() = listOf(${parts.map((_, i) => `${constName}_${i}`).join(', ')}).joinToString("")`;
   const content = `package com.tambapps.pokemon.champions.data.generated
 
 // Generated by pokemon-champions-calculator/tools/generate_data.js from
 // NCP-VGC-Damage-Calculator. Do not hand-edit -- regenerate instead.
-internal const val ${constName}: String = """${json}"""
+${declarations}
 `;
   fs.writeFileSync(path.join(GENERATED_DIR, fileName), content);
 }
@@ -236,6 +277,7 @@ writeEnum('Ability.kt', 'Ability', 'AbilityName', [...ABILITIES_CHAMPIONS].sort(
 writeEnum('Item.kt', 'Item', 'ItemName', [...ITEMS_CHAMPIONS].sort(), itemDoc);
 
 console.log('species:', Object.keys(species).length);
+if (megasWithUnknownAbility.length) console.log("megas with their base species' ability, theirs being unknown:", megasWithUnknownAbility.join(', '));
 console.log('moves:', Object.keys(moves).length);
 console.log('abilities:', ABILITIES_CHAMPIONS.length);
 console.log('items:', ITEMS_CHAMPIONS.length);

@@ -27,7 +27,10 @@ private data class SpeciesDto(
   val megaStone: String? = null,
 )
 
-/** Every Pokemon species/form legal in the Champions format, keyed by normalized name, parsed once on first access. */
+/**
+ * Every Pokemon species/form of the Champions format, the ones not legal yet included (its natdex data), keyed by
+ * normalized name, parsed once on first access.
+ */
 internal val ALL_SPECIES: Map<String, PokemonSpecies> by lazy {
   Json.decodeFromString<Map<String, SpeciesDto>>(SPECIES_JSON).entries.associate { (name, dto) ->
     PokemonNormalizer.normalize(name) to PokemonSpecies(

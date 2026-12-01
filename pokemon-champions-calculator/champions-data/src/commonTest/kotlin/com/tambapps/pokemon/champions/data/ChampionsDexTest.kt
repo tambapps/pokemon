@@ -9,6 +9,7 @@ import com.tambapps.pokemon.PokemonName
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -89,8 +90,12 @@ class ChampionsDexTest {
   fun parsesTheDefaultAbilityOfEverySpecies() {
     assertEquals(AbilityName("Intimidate"), ChampionsDex.species(PokemonName("Incineroar")).defaultAbility)
     assertEquals(AbilityName("Stance Change"), ChampionsDex.species(PokemonName("Aegislash-Shield")).defaultAbility)
-    // every default ability is one the engine recognizes
-    assertTrue(ChampionsDex.allSpecies.all { Ability.from(it.defaultAbility) != Ability.NO_ABILITY })
+    // the Megas whose ability isn't known yet have their base species' one
+    assertEquals(AbilityName("Bad Dreams"), ChampionsDex.species(PokemonName("Mega Darkrai")).defaultAbility)
+    // every species has one, though not always one the engine recognizes: the dex has the species not legal in
+    // Champions yet, the engine only the abilities legal in it
+    assertTrue(ChampionsDex.allSpecies.all { it.defaultAbility.value.isNotBlank() })
+    assertEquals(Ability.INTIMIDATE, Ability.from(ChampionsDex.species(PokemonName("Incineroar")).defaultAbility))
   }
 
   @Test
@@ -136,9 +141,13 @@ class ChampionsDexTest {
     assertEquals(ItemName("Charizardite Y"), ChampionsDex.species(PokemonName("Mega Charizard Y")).megaStone)
     assertEquals(ItemName("Absolite Z"), ChampionsDex.species(PokemonName("Mega Absol Z")).megaStone)
     assertNull(ChampionsDex.species(PokemonName("Charizard")).megaStone)
+    // the Megas not legal in Champions yet too
+    assertEquals(ItemName("Darkranite"), ChampionsDex.species(PokemonName("Mega Darkrai")).megaStone)
+    // every Mega has its stone, except Rayquaza's, evolving with Dragon Ascent
     val megas = ChampionsDex.allSpecies.filter { it.name.value.startsWith("Mega ") }
-    // every stone is a real Champions item
-    assertTrue(megas.all { mega -> mega.megaStone?.let(Item::from) != null })
+    assertEquals(listOf("Mega Rayquaza"), megas.filter { it.megaStone == null }.map { it.name.value })
+    // the stones of the Megas legal in Champions are Champions items
+    assertNotNull(Item.from(ChampionsDex.species(PokemonName("Mega Charizard X")).megaStone!!))
   }
 
   @Test

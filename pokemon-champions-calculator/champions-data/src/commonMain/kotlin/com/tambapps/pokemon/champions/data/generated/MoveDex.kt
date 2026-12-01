@@ -88,7 +88,10 @@ private fun MoveDto.toDomain(name: String) = Move(
   statChange = statChange?.toStatChange(),
 )
 
-/** Every move legal in the Champions format, keyed by normalized name, parsed once on first access. */
+/**
+ * Every move of the Champions format, the ones not legal yet included (its natdex data, without the Z-Moves and Max
+ * Moves), keyed by normalized name, parsed once on first access.
+ */
 internal val ALL_MOVES: Map<String, Move> by lazy {
   Json.decodeFromString<Map<String, MoveDto>>(MOVE_JSON).entries.associate { (name, dto) ->
     PokemonNormalizer.normalize(name) to dto.toDomain(name)

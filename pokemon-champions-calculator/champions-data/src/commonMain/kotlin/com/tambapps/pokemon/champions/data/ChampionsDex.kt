@@ -28,7 +28,7 @@ object ChampionsDex {
   fun species(name: PokemonName): PokemonSpecies =
     speciesOrNull(name) ?: throw ChampionsCalcException("Unknown Champions species: ${name.value}")
 
-  /** Like [species], but null instead of throwing when [name] isn't legal in Champions (e.g. free user input). */
+  /** Like [species], but null instead of throwing when [name] isn't a Champions species (e.g. free user input). */
   fun speciesOrNull(name: PokemonName): PokemonSpecies? = ALL_SPECIES[PokemonNormalizer.normalize(name.value)]
 
   fun move(name: MoveName): Move =
