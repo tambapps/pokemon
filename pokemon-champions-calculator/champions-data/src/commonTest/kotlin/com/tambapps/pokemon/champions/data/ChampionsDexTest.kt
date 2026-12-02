@@ -165,6 +165,36 @@ class ChampionsDexTest {
   }
 
   @Test
+  fun tatsugiriFormsHaveShowdownNames() {
+    // the source's Tatsugiri-Curly is Showdown's plain Tatsugiri
+    assertNull(ChampionsDex.speciesOrNull(PokemonName("Tatsugiri-Curly")))
+    for (name in listOf("Tatsugiri", "Tatsugiri-Droopy", "Tatsugiri-Stretchy")) {
+      val tatsugiri = ChampionsDex.species(PokemonName(name))
+      assertEquals(listOf(name, "Mega Tatsugiri"), ChampionsDex.formsOf(tatsugiri).map { it.name.value })
+      assertEquals(listOf(ItemName("Tatsugirinite")), tatsugiri.lockedItems)
+    }
+  }
+
+  @Test
+  fun greninjaBondIsGreninjaWithBattleBond() {
+    val greninja = ChampionsDex.species(PokemonName("Greninja"))
+    val bond = ChampionsDex.species(PokemonName("Greninja-Bond"))
+    assertEquals(greninja.baseStats, bond.baseStats)
+    assertEquals(AbilityName("Battle Bond"), bond.defaultAbility)
+    // it can't Mega Evolve
+    assertEquals(listOf(bond), ChampionsDex.formsOf(bond))
+    assertTrue(bond.lockedItems.isEmpty())
+  }
+
+  @Test
+  fun lockedItems() {
+    assertEquals(listOf(ItemName("Charizardite X"), ItemName("Charizardite Y")), ChampionsDex.species(PokemonName("Charizard")).lockedItems)
+    assertEquals(listOf(ItemName("Charizardite X")), ChampionsDex.species(PokemonName("Mega Charizard X")).lockedItems)
+    assertEquals(listOf(ItemName("Griseous Orb")), ChampionsDex.species(PokemonName("Giratina-Origin")).lockedItems)
+    assertTrue(ChampionsDex.species(PokemonName("Toxapex")).lockedItems.isEmpty())
+  }
+
+  @Test
   fun resolvesItemFromNormalizedItemName() {
     assertEquals(Item.LIFE_ORB, Item.from(ItemName("life orb")))
     assertEquals(Item.LIFE_ORB, Item.from(ItemName("Life Orb")))

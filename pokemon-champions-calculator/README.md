@@ -156,7 +156,15 @@ Species that switch forms in battle (megas, Aegislash's stances) list them in
 `PokemonSpecies.forms`, and `ChampionsDex.formsOf` resolves them; `ChampionsDex.pickableSpecies`
 leaves out the entries that only exist as a form (`isAlternateForm`), for a species picker. Each
 mega carries the `megaStone` needed to mega evolve into it, derived from the source's
-`MEGA_STONE_USER_LOOKUP` and the stone's X/Y/Z suffix.
+`MEGA_STONE_USER_LOOKUP` and the stone's X/Y/Z suffix. `PokemonSpecies.lockedItems` are the items
+Knock Off can't remove from a species (the source's `LOCK_ITEM_LOOKUP` and `MEGA_STONE_USER_LOOKUP`):
+the stone of a Mega or of a species that can Mega Evolve with it, Origin Giratina's Griseous Orb,
+Ogerpon's masks...
+
+The species are named like the source, except where Showdown, whose names the teams and replays
+use, names them otherwise: the source's Tatsugiri-Curly is Showdown's plain `Tatsugiri`, and
+Showdown's `Greninja-Bond`, missing from the source, is Greninja with Battle Bond (Gen 9's, with no
+Ash-Greninja form). See `SHOWDOWN_SPECIES_NAMES` and `SHOWDOWN_ONLY_SPECIES` in the generator.
 
 ## Correctness: cross-validated against the source calculator, plus direct unit coverage
 
@@ -198,7 +206,9 @@ Two layers of tests, for two different jobs:
   contact, Gale Wings priority, Expanding Force, Weather Ball with Mega Sol,
   Aura Wheel, doubled Payback/Lash Out, Normal Gem, Grav Apple, Misty
   Explosion, Fling (and when it fails), Meteor Beam (and Contrary), Gyro/Electro
-  Ball with final speeds, Knock Off vs. mega stones and Klutz, Acrobatics with
+  Ball with final speeds, Knock Off vs. mega stones (a Mega's, or a base form's
+  own), form-locking items, Arceus's Plates and Klutz, Light Ball on every
+  Pikachu form, no minimum of 1 damage (Champions has none), Acrobatics with
   Klutz, Iron Ball, the hits of multi-hit moves (resist berry, Multiscale, Weak
   Armor, Stamina, Gooey, Spicy Spray, Parental Bond), the fixed-damage moves
   and Counter-like moves, and Pain Split.

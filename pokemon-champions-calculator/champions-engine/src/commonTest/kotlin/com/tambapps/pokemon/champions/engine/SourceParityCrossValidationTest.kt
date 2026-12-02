@@ -319,6 +319,62 @@ class SourceParityCrossValidationTest {
   }
 
   @Test
+  fun knockOffCantRemoveTheMegaStoneOfABaseForm() {
+    val charizard = pokemon("Charizard", "Solar Power", Nature.TIMID, 20, 0, 8, 20, 8, 10, item = "Charizardite Y")
+    assertMove(
+      listOf(listOf(67, 67, 69, 69, 70, 70, 72, 72, 73, 73, 75, 75, 76, 76, 78, 79)),
+      "20+ Atk Kingambit Knock Off vs. 20 HP  / 8 Def Charizard",
+      "guaranteed 3HKO",
+      kingambit(), charizard, move("Knock Off"),
+    )
+  }
+
+  @Test
+  fun knockOffCantRemoveAFormLockingItem() {
+    val ogerpon = pokemon("Ogerpon-Wellspring", "Water Absorb", Nature.JOLLY, 20, 20, 8, 0, 8, 10, item = "Wellspring Mask")
+    assertMove(
+      listOf(listOf(64, 64, 66, 66, 67, 67, 69, 69, 70, 70, 72, 72, 73, 73, 75, 76)),
+      "20+ Atk Kingambit Knock Off vs. 20 HP  / 8 Def Ogerpon-Wellspring",
+      "guaranteed 3HKO",
+      kingambit(), ogerpon, move("Knock Off"),
+    )
+  }
+
+  @Test
+  fun knockOffCantRemoveArceusPlate() {
+    val arceus = pokemon("Arceus", "Multitype", Nature.BOLD, 20, 0, 20, 0, 16, 6, item = "Flame Plate")
+    assertMove(
+      listOf(listOf(42, 42, 42, 43, 43, 43, 45, 45, 45, 46, 46, 46, 48, 48, 48, 49)),
+      "20+ Atk Kingambit Knock Off vs. 20 HP  / 20+ Def Arceus",
+      "possible 5HKO",
+      kingambit(), arceus, move("Knock Off"),
+    )
+  }
+
+  @Test
+  fun lightBallBoostsEveryPikachuForm() {
+    val pikachu = pokemon("Pikachu-Cap", "Static", Nature.MODEST, 20, 0, 6, 20, 8, 12, item = "Light Ball")
+    assertMove(
+      listOf(listOf(116, 116, 120, 120, 120, 122, 122, 126, 126, 128, 128, 132, 132, 134, 134, 138)),
+      "20+ SpA Light Ball Pikachu-Cap Thunderbolt vs. 20 HP  / 16 SpD Toxapex",
+      "guaranteed 2HKO",
+      pikachu, toxapex(), move("Thunderbolt"),
+    )
+  }
+
+  @Test
+  fun noMinimumDamage() {
+    val shuckle = pokemon("Shuckle", "Sturdy", Nature.MODEST, 20, 0, 20, 0, 26, 0)
+    val aggron = pokemon("Aggron", "Sturdy", Nature.BOLD, 20, 0, 20, 0, 16, 6)
+    assertMove(
+      listOf(List(16) { 0 }),
+      "0- Atk Shuckle Tackle vs. 20 HP  / 20+ Def Aggron",
+      "No damage for you",
+      shuckle, aggron, move("Tackle"),
+    )
+  }
+
+  @Test
   fun knockOffAgainstAKlutzHolder() {
     assertMove(
       listOf(listOf(51, 51, 51, 52, 52, 54, 54, 54, 55, 55, 57, 57, 57, 58, 58, 60)),

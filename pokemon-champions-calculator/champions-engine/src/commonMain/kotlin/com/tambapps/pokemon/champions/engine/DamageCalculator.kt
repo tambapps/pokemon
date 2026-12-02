@@ -308,8 +308,7 @@ object DamageCalculator {
     if (burnHalves) damage /= 2
     damage = pokeRound(damage * finalMod, 0x1000)
     if (isQuarteredByProtect) damage = pokeRound(damage * 0x400, 0x1000)
-    damage = maxOf(1, damage)
-    if (damage > 65535) damage %= 65536
+    // the source's minimum of 1 damage and its 65535 overflow are only up to Gen 9: Champions has neither
     return damage
   }
 }

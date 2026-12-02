@@ -29,6 +29,12 @@ data class PokemonSpecies(
   val megaStone: ItemName?,
   /** Whether it can still evolve, which Eviolite needs (e.g. Porygon2, Dusclops). */
   val canEvolve: Boolean = false,
+  /**
+   * The items Knock Off can't remove from it, like the source's cantRemoveItem: the one locking its form (a Mega's
+   * stone, Origin Giratina's Griseous Orb...) and the ones it Mega Evolves or Primal Reverts with (Charizard's
+   * Charizardites, Groudon's Red Orb)
+   */
+  val lockedItems: List<ItemName> = emptyList(),
 ) {
   fun hasType(type: PokeType): Boolean = type == primaryType || type == secondaryType
 }

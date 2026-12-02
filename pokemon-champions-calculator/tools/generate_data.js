@@ -128,7 +128,41 @@ for (const [name, mon] of Object.entries(POKEDEX_CHAMPIONS)) {
     if (!(name in baseSpeciesOfForm)) throw new Error(`mega "${name}" isn't a form of any species`);
     if (!STONELESS_MEGAS.has(name)) entry.megaStone = megaStoneOf(name, baseSpeciesOfForm[name]);
   }
+  // for Knock Off, the source's cantRemoveItem: the item locking its form (LOCK_ITEM_LOOKUP: a Mega's stone, Origin
+  // Giratina's Griseous Orb...) and the ones it Mega Evolves or Primal Reverts with (canMega: Charizard's Charizardites)
+  const lockedItems = new Set([sandbox.LOCK_ITEM_LOOKUP[name]].filter(Boolean));
+  for (const [item, users] of Object.entries(MEGA_STONE_USER_LOOKUP)) {
+    if ([].concat(users).includes(name)) lockedItems.add(item);
+  }
+  if (lockedItems.size) entry.lockedItems = [...lockedItems];
   species[name] = entry;
+}
+
+// --- Showdown's names, for the species the source names otherwise: the app looks species up by the names of the
+// teams and replays, which are Showdown's. Doesn't change any result, only the name a species is found by. ---
+// the source's name -> Showdown's (Showdown's Curly Tatsugiri is the plain "Tatsugiri")
+const SHOWDOWN_SPECIES_NAMES = { 'Tatsugiri-Curly': 'Tatsugiri' };
+for (const [sourceName, showdownName] of Object.entries(SHOWDOWN_SPECIES_NAMES)) {
+  if (!(sourceName in species)) throw new Error(`"${sourceName}" isn't in the source's dex anymore: update SHOWDOWN_SPECIES_NAMES`);
+  if (showdownName in species) throw new Error(`"${showdownName}" is in the source's dex now: update SHOWDOWN_SPECIES_NAMES`);
+}
+const renamed = (name) => SHOWDOWN_SPECIES_NAMES[name] || name;
+for (const name of Object.keys(species)) {
+  const entry = species[name];
+  if (entry.forms) entry.forms = entry.forms.map(renamed);
+  if (renamed(name) !== name) {
+    delete species[name];
+    species[renamed(name)] = entry;
+  }
+}
+// Showdown's species the source doesn't have, as a copy of the one with the same stats: Greninja-Bond is Greninja with
+// Battle Bond (Gen 9's: boosts its stats after a KO, no Ash-Greninja form)
+const SHOWDOWN_ONLY_SPECIES = { 'Greninja-Bond': { from: 'Greninja', defaultAbility: 'Battle Bond' } };
+for (const [name, { from, defaultAbility }] of Object.entries(SHOWDOWN_ONLY_SPECIES)) {
+  if (name in species) throw new Error(`"${name}" is in the source's dex now: remove it from SHOWDOWN_ONLY_SPECIES`);
+  // it can't Mega Evolve either
+  const { forms, lockedItems, ...entry } = species[from];
+  species[name] = { ...entry, defaultAbility };
 }
 
 // --- moves: only the fields the damage engine actually reads (accuracy, PP, secondary

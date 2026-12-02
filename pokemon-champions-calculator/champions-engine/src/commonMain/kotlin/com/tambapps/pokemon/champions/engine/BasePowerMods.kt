@@ -131,12 +131,20 @@ internal object BasePowerMods {
       else -> false
     }
 
-  // cantRemoveItem: no item, or a mega holding its own mega stone
+  // cantRemoveItem: no item, an item locking its holder's form or that it Mega Evolves with (Charizardite X on
+  // Charizard), Arceus's Plates, Genesect's Drives, Silvally's Memories
   private fun canRemoveItem(defender: BattlePokemon): Boolean {
     if (!defender.holdsItem) return false
     if (defender.resolvedAbility == Ability.KLUTZ) return true
     val item = defender.item ?: return false
-    return defender.species.megaStone?.let { item.matches(it) } != true
+    if (defender.species.lockedItems.any { item.matches(it) }) return false
+    val itemName = item.value
+    return when (defender.species.name.value) {
+      "Arceus" -> " Plate" !in itemName
+      "Genesect" -> " Drive" !in itemName
+      "Silvally" -> " Memory" !in itemName
+      else -> true
+    }
   }
 
   private fun rivalryMod(attacker: BattlePokemon, defender: BattlePokemon): Int? {

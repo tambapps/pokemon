@@ -26,6 +26,7 @@ private data class SpeciesDto(
   val isAlternateForm: Boolean = false,
   val megaStone: String? = null,
   val canEvolve: Boolean = false,
+  val lockedItems: List<String> = emptyList(),
 )
 
 /**
@@ -45,6 +46,7 @@ internal val ALL_SPECIES: Map<String, PokemonSpecies> by lazy {
       isAlternateForm = dto.isAlternateForm,
       megaStone = dto.megaStone?.let(::ItemName),
       canEvolve = dto.canEvolve,
+      lockedItems = dto.lockedItems.map(::ItemName),
     )
   }
 }

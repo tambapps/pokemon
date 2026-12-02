@@ -85,7 +85,7 @@ internal object AttackStatMods {
     val species = attacker.species.name.value
     val doubles = (item == Item.THICK_CLUB && species in THICK_CLUB_USERS && category == MoveCategory.PHYSICAL) ||
       (item == Item.DEEP_SEA_TOOTH && species == "Clamperl" && category == MoveCategory.SPECIAL) ||
-      (item == Item.LIGHT_BALL && (species == "Pikachu" || species == "Pikachu-Gmax"))
+      (item == Item.LIGHT_BALL && "Pikachu" in species)
     if (doubles) return 0x2000
     val oneAndHalf = (item == Item.CHOICE_BAND && category == MoveCategory.PHYSICAL) ||
       (item == Item.CHOICE_SPECS && category == MoveCategory.SPECIAL)
