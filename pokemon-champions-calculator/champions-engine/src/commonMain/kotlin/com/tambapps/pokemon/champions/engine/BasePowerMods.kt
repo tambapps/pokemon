@@ -178,9 +178,12 @@ internal object BasePowerMods {
   }
 
   private fun strongOffenseMod(move: Move, effectiveType: PokeType, effectiveCategory: MoveCategory, attacker: BattlePokemon, powerSoFar: Int): Int? {
+    // Champions' Toxic Boost doubles the power (1.5x before), the source's "2x Abilities" right after this group
+    if (attacker.resolvedAbility == Ability.TOXIC_BOOST) {
+      return if (attacker.status in POISONED_STATUSES && effectiveCategory == MoveCategory.PHYSICAL) 0x2000 else null
+    }
     val qualifies = (attacker.resolvedAbility == Ability.TECHNICIAN && powerSoFar <= 60) ||
       (attacker.resolvedAbility == Ability.FLARE_BOOST && attacker.status == Status.BURNED && effectiveCategory == MoveCategory.SPECIAL) ||
-      (attacker.resolvedAbility == Ability.TOXIC_BOOST && attacker.status in POISONED_STATUSES && effectiveCategory == MoveCategory.PHYSICAL) ||
       (attacker.resolvedAbility == Ability.MEGA_LAUNCHER && move.isPulse) ||
       (attacker.resolvedAbility == Ability.STRONG_JAW && move.isBite) ||
       (attacker.resolvedAbility == Ability.STEELY_SPIRIT && effectiveType == PokeType.STEEL)

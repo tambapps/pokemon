@@ -40,6 +40,12 @@ class PokemonNormalizerTest {
   }
 
   @Test
+  fun testNormalizeToBase_greninjaBondIsGreninja() {
+    assertEquals("greninja", PokemonNormalizer.normalizeToBase("Greninja-Bond"))
+    assertTrue(PokemonNormalizer.baseMatches("Greninja-Bond", "Greninja-Mega"))
+  }
+
+  @Test
   fun testNormalizeToBase_vivillonPatterns() {
     assertEquals("vivillon", PokemonNormalizer.normalizeToBase("Vivillon"))
     assertEquals("vivillon", PokemonNormalizer.normalizeToBase("Vivillon-Polar"))

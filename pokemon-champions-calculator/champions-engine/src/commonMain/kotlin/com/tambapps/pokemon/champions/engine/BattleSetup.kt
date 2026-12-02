@@ -92,10 +92,12 @@ internal object BattleSetup {
     return if (usesIt) pokemon.copy(item = null, abilityIsActive = true) else pokemon
   }
 
-  // checkSwordShield: whatever the ability's toggle, which only matters in Gen 9
+  // checkSwordShield: whatever the ability's toggle, which only matters in Gen 9. Special Order is Champions' (Mega
+  // Tatsugiri's): Intrepid Sword for Sp. Atk
   private fun swordShield(pokemon: BattlePokemon): BattlePokemon = when (pokemon.resolvedAbility) {
     Ability.INTREPID_SWORD -> pokemon.withBoost(BoostableStat.ATTACK, pokemon.boosts.attack + 1)
     Ability.DAUNTLESS_SHIELD -> pokemon.withBoost(BoostableStat.DEFENSE, pokemon.boosts.defense + 1)
+    Ability.SPECIAL_ORDER -> pokemon.withBoost(BoostableStat.SPECIAL_ATTACK, pokemon.boosts.specialAttack + 1)
     else -> pokemon
   }
 

@@ -29,6 +29,7 @@ internal class CalcFactsBuilder(
   var isPowerSpot: Boolean = false
   var isBattery: Boolean = false
   var isSteelySpirit: Boolean = false
+  var hasFlashFireBoost: Boolean = false
   var charged: Boolean = false
   var moveBP: Double? = null
   var moveType: PokeType? = null
@@ -98,6 +99,7 @@ internal class CalcFactsBuilder(
     isPowerSpot = isPowerSpot,
     isBattery = isBattery,
     isAllySteelySpirit = isSteelySpirit,
+    hasFlashFireBoost = hasFlashFireBoost,
     isCharged = charged,
     moveBasePower = moveBP,
     moveType = moveType,

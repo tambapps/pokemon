@@ -156,13 +156,14 @@ for (const name of Object.keys(species)) {
   }
 }
 // Showdown's species the source doesn't have, as a copy of the one with the same stats: Greninja-Bond is Greninja with
-// Battle Bond (Gen 9's: boosts its stats after a KO, no Ash-Greninja form)
+// Battle Bond (Gen 9's: boosts its stats after a KO, no Ash-Greninja form), which Mega Evolves into Mega Greninja too
 const SHOWDOWN_ONLY_SPECIES = { 'Greninja-Bond': { from: 'Greninja', defaultAbility: 'Battle Bond' } };
 for (const [name, { from, defaultAbility }] of Object.entries(SHOWDOWN_ONLY_SPECIES)) {
   if (name in species) throw new Error(`"${name}" is in the source's dex now: remove it from SHOWDOWN_ONLY_SPECIES`);
-  // it can't Mega Evolve either
-  const { forms, lockedItems, ...entry } = species[from];
-  species[name] = { ...entry, defaultAbility };
+  const entry = { ...species[from], defaultAbility };
+  // its forms are its source's, itself instead of its source (Greninja-Bond and Mega Greninja)
+  if (entry.forms) entry.forms = entry.forms.map((form) => (form === from ? name : form));
+  species[name] = entry;
 }
 
 // --- moves: only the fields the damage engine actually reads (accuracy, PP, secondary

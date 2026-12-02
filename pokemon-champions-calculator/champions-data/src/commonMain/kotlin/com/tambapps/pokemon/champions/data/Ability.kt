@@ -262,6 +262,7 @@ enum class Ability(val displayName: String) {
   SOLID_ROCK("Solid Rock"),
   SOUL_HEART("Soul-Heart"),
   SOUNDPROOF("Soundproof"),
+  SPECIAL_ORDER("Special Order"),
   SPEED_BOOST("Speed Boost"),
   SPICY_SPRAY("Spicy Spray"),
   STAKEOUT("Stakeout"),

@@ -26,6 +26,12 @@ data class SideConditions(
    * power is doubled. Like the source's per-side Charge, only the attacker side's matters for its moves.
    */
   val isCharged: Boolean = false,
+  /**
+   * This side's Pokemon has Champions' Flash Fire boost (its Fire moves' attack is 1.5x), a status kept whatever its
+   * ability (e.g. a Heatran which Mega Evolved after Flash Fire triggered). Like [isCharged], only the attacker side's
+   * matters. Not counted again for a Pokemon whose own Flash Fire is active.
+   */
+  val hasFlashFireBoost: Boolean = false,
   val isProtected: Boolean = false,
   /** Spikes damage on switch-in, which the KO chance counts. */
   val spikesLayers: Int = 0,

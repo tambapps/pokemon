@@ -495,11 +495,12 @@ class AbilitiesCrossValidationTest {
     "Shadow Ball",
   )
 
+  // doubling the power in Champions (1.5x before)
   @Test
   fun toxicBoost() = assertCalc(
-    listOf(27, 27, 28, 28, 28, 29, 29, 29, 30, 30, 30, 31, 31, 31, 32, 32),
+    listOf(36, 37, 37, 38, 38, 39, 39, 40, 40, 40, 41, 41, 42, 42, 43, 43),
     "20+ Atk Toxic Boost Zangoose Close Combat vs. 20 HP  / 20+ Def Toxapex",
-    "possible 5HKO",
+    ">99.99% chance to 4HKO",
     mon("Zangoose", "Toxic Boost", Nature.ADAMANT, sp(20, 20, 8, 0, 8, 10), status = Status.POISONED),
     mon("Toxapex", "Merciless", Nature.BOLD, sp(20, 0, 20, 0, 16, 6)),
     "Close Combat",
@@ -615,5 +616,61 @@ class AbilitiesCrossValidationTest {
     mon("Zygarde", "Aura Break", Nature.ADAMANT, sp(20, 20, 8, 0, 8, 10)),
     mon("Corviknight", "Pressure", Nature.IMPISH, sp(20, 0, 20, 0, 16, 6)),
     "Thousand Arrows",
+  )
+
+  // --- Reg M-D ---
+
+  // Champions' new ability, Mega Tatsugiri's: +1 Sp. Atk on switch-in
+  @Test
+  fun specialOrderRaisesSpAtk() = assertCalc(
+    listOf(118, 120, 121, 123, 124, 126, 127, 129, 130, 132, 133, 135, 136, 138, 139, 141),
+    "+1 20+ SpA Mega Tatsugiri Draco Meteor vs. 20 HP  / 16 SpD Toxapex",
+    "guaranteed 2HKO",
+    mon("Mega Tatsugiri", "Special Order", Nature.MODEST, sp(20, 0, 6, 20, 8, 12), item = "Tatsugirinite"),
+    mon("Toxapex", "Merciless", Nature.BOLD, sp(20, 0, 20, 0, 16, 6)),
+    "Draco Meteor",
+  )
+
+  @Test
+  fun dragonEnergyUserHp() = assertCalc(
+    listOf(42, 42, 42, 43, 43, 43, 45, 45, 45, 46, 46, 46, 48, 48, 48, 49),
+    "20+ SpA Dragon's Maw Regidrago Dragon Energy (75 BP) vs. 20 HP  / 16 SpD Toxapex",
+    "0.9% chance to 3HKO",
+    mon("Regidrago", "Dragon's Maw", Nature.MODEST, sp(20, 0, 6, 20, 8, 12), hpFraction = 0.5),
+    mon("Toxapex", "Merciless", Nature.BOLD, sp(20, 0, 20, 0, 16, 6)),
+    "Dragon Energy",
+  )
+
+  @Test
+  fun crushGripTargetHp() = assertCalc(
+    listOf(42, 43, 43, 43, 45, 45, 45, 46, 46, 46, 48, 48, 48, 49, 49, 51),
+    "20+ Atk Regigigas Crush Grip (71 BP) vs. 20 HP  / 20+ Def Toxapex",
+    "93.75% chance to 2HKO",
+    mon("Regigigas", "Slow Start", Nature.ADAMANT, sp(20, 20, 8, 0, 8, 10)),
+    mon("Toxapex", "Merciless", Nature.BOLD, sp(20, 0, 20, 0, 16, 6), hpFraction = 0.6),
+    "Crush Grip",
+  )
+
+  // Champions' Flash Fire boost, kept once Mega Evolved (the source's isflashFireChamps, no checkbox in its UI yet)
+  @Test
+  fun flashFireChampionsBoostAfterMega() = assertCalc(
+    listOf(80, 81, 81, 82, 84, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94),
+    "20+ SpA Mega Heatran Flash Fire Boost Flamethrower vs. 20 HP  / 8 SpD Garchomp",
+    "guaranteed 3HKO",
+    mon("Mega Heatran", "Water Compaction", Nature.MODEST, sp(20, 0, 6, 20, 8, 12), item = "Heatranite"),
+    mon("Garchomp", "Rough Skin", Nature.JOLLY, sp(20, 20, 8, 0, 8, 10)),
+    "Flamethrower",
+    Battlefield(attackerSide = SideConditions(hasFlashFireBoost = true)),
+  )
+
+  @Test
+  fun flashFireChampionsBoostNotTwice() = assertCalc(
+    listOf(63, 64, 65, 66, 66, 67, 68, 69, 69, 70, 71, 72, 72, 73, 74, 75),
+    "20+ SpA Flash Fire Heatran Flamethrower vs. 20 HP  / 8 SpD Garchomp",
+    "75.98% chance to 3HKO",
+    mon("Heatran", "Flash Fire", Nature.MODEST, sp(20, 0, 6, 20, 8, 12), abilityIsActive = true),
+    mon("Garchomp", "Rough Skin", Nature.JOLLY, sp(20, 20, 8, 0, 8, 10)),
+    "Flamethrower",
+    Battlefield(attackerSide = SideConditions(hasFlashFireBoost = true)),
   )
 }

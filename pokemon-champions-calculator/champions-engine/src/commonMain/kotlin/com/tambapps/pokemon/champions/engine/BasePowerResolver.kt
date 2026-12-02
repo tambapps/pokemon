@@ -35,8 +35,8 @@ internal object BasePowerResolver {
   ) {
     val isChanged = power != move.basePower
     when (move.name.value) {
-      "Gyro Ball", "Electro Ball", "Eruption", "Water Spout",
-      "Flail", "Reversal", "Hard Press", "Stored Power", "Power Trip" -> facts.moveBP = power.toDouble()
+      "Gyro Ball", "Electro Ball", "Eruption", "Water Spout", "Dragon Energy", "Flail", "Reversal",
+      "Hard Press", "Crush Grip", "Wring Out", "Stored Power", "Power Trip" -> facts.moveBP = power.toDouble()
       "Low Kick", "Grass Knot" -> {
         facts.moveBP = power.toDouble()
         if (defenderAbility in WEIGHT_ABILITIES) facts.defenderAbility(defenderAbility)
@@ -85,9 +85,10 @@ internal object BasePowerResolver {
       FLING -> Fling.power(attacker)
       "Low Kick", "Grass Knot" -> weightTierPower(defender.species.weightKg)
       "Heavy Slam", "Heat Crash" -> weightRatioPower(attacker.species.weightKg / defender.species.weightKg)
-      "Eruption", "Water Spout" -> maxOf(1, 150 * attacker.hp / attacker.maxHp)
+      "Eruption", "Water Spout", "Dragon Energy" -> maxOf(1, 150 * attacker.hp / attacker.maxHp)
       "Flail", "Reversal" -> hpFractionPower(attacker.hp, attacker.maxHp)
-      "Hard Press" -> hardPressPower(defender.hp, defender.maxHp)
+      "Hard Press" -> targetHpPower(100, defender.hp, defender.maxHp)
+      "Crush Grip", "Wring Out" -> targetHpPower(120, defender.hp, defender.maxHp)
       "Stored Power", "Power Trip" -> 20 + 20 * countPositiveBoosts(attacker.boosts)
       "Acrobatics" -> if (attacker.holdsItem) 55 else 110
       // Comatose counting as a status
@@ -148,10 +149,10 @@ internal object BasePowerResolver {
     }
   }
 
-  private fun hardPressPower(defenderHp: Int, defenderMaxHp: Int): Int {
+  // the target's remaining HP fraction of the move's maximum power: 100 for Hard Press, 120 for Crush Grip and Wring Out
+  private fun targetHpPower(maxPower: Int, defenderHp: Int, defenderMaxHp: Int): Int {
     val hpPer4096 = defenderHp * 0x1000 / defenderMaxHp
-    val hpPercent = pokeRound(100 * 100 * hpPer4096, 0x1000) / 100
-    return hpPercent
+    return pokeRound(maxPower * 100 * hpPer4096, 0x1000) / 100
   }
 
   private fun countPositiveBoosts(boosts: StatBoosts): Int =

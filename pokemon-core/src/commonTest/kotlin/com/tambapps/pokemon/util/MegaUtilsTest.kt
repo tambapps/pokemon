@@ -194,4 +194,31 @@ class MegaUtilsTest {
     assertTrue(PokemonName("meowstic-f").megaEvolvesInto(MegaUtils.MEOWSTICITE, female))
     assertFalse(PokemonName("meowstic-f").megaEvolvesInto(MegaUtils.MEOWSTICITE, male))
   }
+
+  // Showdown names Tatsugiri's Megas by its form, sharing Tatsugirinite: the plain Tatsugiri is the Curly one
+  @Test
+  fun testMegaEvolvesInto_tatsugiriByForm() {
+    val curly = PokemonName("Tatsugiri-Curly-Mega")
+    val droopy = PokemonName("Tatsugiri-Droopy-Mega")
+    assertTrue(PokemonName("Tatsugiri").megaEvolvesInto(MegaUtils.TATSUGIRINITE, curly))
+    assertTrue(PokemonName("Tatsugiri-Curly").megaEvolvesInto(MegaUtils.TATSUGIRINITE, curly))
+    assertFalse(PokemonName("Tatsugiri").megaEvolvesInto(MegaUtils.TATSUGIRINITE, droopy))
+    assertTrue(PokemonName("Tatsugiri-Droopy").megaEvolvesInto(MegaUtils.TATSUGIRINITE, droopy))
+    assertTrue(PokemonName("Tatsugiri-Stretchy").megaEvolvesInto(MegaUtils.TATSUGIRINITE, PokemonName("Tatsugiri-Stretchy-Mega")))
+    assertEquals(setOf(MegaUtils.TATSUGIRINITE), MegaUtils.getMegaStonesOf(droopy))
+    assertEquals(PokemonName("tatsugiri-droopy"), MegaUtils.getPokemonOfMega(droopy))
+    assertEquals(PokemonName("tatsugiri"), MegaUtils.getPokemonOfMega(curly))
+    // one Mega whatever the form, like Meowstic's
+    assertEquals(PokemonName("tatsugiri-mega"), PokemonName("Tatsugiri-Droopy").toMega(MegaUtils.TATSUGIRINITE))
+  }
+
+  // Greninja-Bond Mega Evolves too (Showdown, since Reg M-D)
+  @Test
+  fun testMegaEvolvesInto_greninjaBond() {
+    val mega = PokemonName("Greninja-Mega")
+    assertTrue(PokemonName("Greninja-Bond").megaEvolvesInto(MegaUtils.GRENINJITE, mega))
+    assertTrue(PokemonName("Greninja").megaEvolvesInto(MegaUtils.GRENINJITE, mega))
+    assertEquals(mega.normalized, PokemonName("Greninja-Bond").toMega(MegaUtils.GRENINJITE))
+    assertTrue(PokemonName("Greninja-Bond").canMega)
+  }
 }

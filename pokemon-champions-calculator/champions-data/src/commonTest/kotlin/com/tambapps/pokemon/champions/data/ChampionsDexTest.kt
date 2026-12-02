@@ -181,9 +181,10 @@ class ChampionsDexTest {
     val bond = ChampionsDex.species(PokemonName("Greninja-Bond"))
     assertEquals(greninja.baseStats, bond.baseStats)
     assertEquals(AbilityName("Battle Bond"), bond.defaultAbility)
-    // it can't Mega Evolve
-    assertEquals(listOf(bond), ChampionsDex.formsOf(bond))
-    assertTrue(bond.lockedItems.isEmpty())
+    // it Mega Evolves into Greninja's Mega (Showdown, since Reg M-D)
+    assertEquals(listOf("Greninja-Bond", "Mega Greninja"), ChampionsDex.formsOf(bond).map { it.name.value })
+    assertEquals(listOf(ItemName("Greninjite")), bond.lockedItems)
+    assertEquals(listOf("Greninja", "Mega Greninja"), ChampionsDex.formsOf(greninja).map { it.name.value })
   }
 
   @Test

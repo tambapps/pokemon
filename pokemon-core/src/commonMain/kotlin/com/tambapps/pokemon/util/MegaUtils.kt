@@ -224,21 +224,28 @@ object MegaUtils {
     .map { it.key }
     .toSet()
 
+  /** A Mega its Pokémon's form decides: the names of that form (the first one the usual), and the Mega Stone */
+  private class FormMega(val forms: List<PokemonName>, val stone: ItemName)
+
   /**
-   * The Megas of a Pokémon whose gender decides the Mega, a Mega Stone being shared: the Pokémon each comes from, and the
-   * stone. [MEGA_STONE_TO_POKEMON] has the one Mega the stone gives whatever the gender (e.g. meowstic-mega)
+   * The Megas of a Pokémon whose form decides the Mega, a Mega Stone being shared: Meowstic's gender, Tatsugiri's form.
+   * [MEGA_STONE_TO_POKEMON] has the one Mega the stone gives whatever the form (e.g. meowstic-mega, tatsugiri-mega)
    */
-  private val GENDERED_MEGAS = mapOf(
+  private val FORM_MEGAS = mapOf(
     // Meowstic is male when its gender isn't written
-    PokemonName("meowstic-m-mega") to (PokemonName("meowstic") to MEOWSTICITE),
-    PokemonName("meowstic-f-mega") to (PokemonName("meowstic-f") to MEOWSTICITE),
+    PokemonName("meowstic-m-mega") to FormMega(listOf(PokemonName("meowstic"), PokemonName("meowstic-m")), MEOWSTICITE),
+    PokemonName("meowstic-f-mega") to FormMega(listOf(PokemonName("meowstic-f")), MEOWSTICITE),
+    // Showdown's Curly Tatsugiri is the plain Tatsugiri
+    PokemonName("tatsugiri-curly-mega") to FormMega(listOf(PokemonName("tatsugiri"), PokemonName("tatsugiri-curly")), TATSUGIRINITE),
+    PokemonName("tatsugiri-droopy-mega") to FormMega(listOf(PokemonName("tatsugiri-droopy")), TATSUGIRINITE),
+    PokemonName("tatsugiri-stretchy-mega") to FormMega(listOf(PokemonName("tatsugiri-stretchy")), TATSUGIRINITE),
   )
 
   fun getMegaPokemon(item: ItemName?) = MEGA_STONE_TO_POKEMON[item?.normalized]
 
   /** The Mega Stones that turn a Pokémon into this exact Mega (e.g. charizardite-y for charizard-mega-y, not x) */
   fun getMegaStonesOf(mega: PokemonName): Set<ItemName> {
-    GENDERED_MEGAS[mega.normalized]?.let { (_, stone) -> return setOf(stone) }
+    FORM_MEGAS[mega.normalized]?.let { return setOf(it.stone) }
     return MEGA_STONE_TO_POKEMON.entries
       .asSequence()
       .filter { it.value.matches(mega) }
@@ -246,18 +253,21 @@ object MegaUtils {
       .toSet()
   }
 
-  /** The Pokémon a Mega Evolves from, keeping the gender that decides it (meowstic-f for meowstic-f-mega) */
+  /**
+   * The Pokémon a Mega Evolves from, keeping the form that decides it (meowstic-f for meowstic-f-mega, tatsugiri-droopy
+   * for tatsugiri-droopy-mega)
+   */
   fun getPokemonOfMega(mega: PokemonName): PokemonName =
-    GENDERED_MEGAS[mega.normalized]?.first ?: mega.baseNormalized
+    FORM_MEGAS[mega.normalized]?.forms?.first() ?: mega.baseNormalized
 
   /**
    * Whether this Pokémon holding this item Mega Evolves into this exact Mega: its Mega Stone (Charizardite Y for
-   * Charizard-Mega-Y, not X), and its gender when it decides the Mega (Meowstic-F for Meowstic-F-Mega)
+   * Charizard-Mega-Y, not X), and its form when it decides the Mega (Meowstic-F for Meowstic-F-Mega)
    */
   fun PokemonName.megaEvolvesInto(item: ItemName?, mega: PokemonName): Boolean {
     if (item == null || item.normalized !in getMegaStonesOf(mega)) return false
-    val genderedBase = GENDERED_MEGAS[mega.normalized]?.first ?: return baseMatches(mega)
-    return normalized.value.removeSuffix("-m") == genderedBase.value
+    val formMega = FORM_MEGAS[mega.normalized] ?: return baseMatches(mega)
+    return normalized in formMega.forms
   }
 
   val ItemName.isMegaStone: Boolean get() = normalized in MEGA_STONES

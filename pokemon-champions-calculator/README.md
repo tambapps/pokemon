@@ -164,7 +164,8 @@ Ogerpon's masks...
 The species are named like the source, except where Showdown, whose names the teams and replays
 use, names them otherwise: the source's Tatsugiri-Curly is Showdown's plain `Tatsugiri`, and
 Showdown's `Greninja-Bond`, missing from the source, is Greninja with Battle Bond (Gen 9's, with no
-Ash-Greninja form). See `SHOWDOWN_SPECIES_NAMES` and `SHOWDOWN_ONLY_SPECIES` in the generator.
+Ash-Greninja form), which Mega Evolves into Mega Greninja too. See `SHOWDOWN_SPECIES_NAMES` and
+`SHOWDOWN_ONLY_SPECIES` in the generator.
 
 ## Correctness: cross-validated against the source calculator, plus direct unit coverage
 
@@ -211,7 +212,11 @@ Two layers of tests, for two different jobs:
   Pikachu form, no minimum of 1 damage (Champions has none), Acrobatics with
   Klutz, Iron Ball, the hits of multi-hit moves (resist berry, Multiscale, Weak
   Armor, Stamina, Gooey, Spicy Spray, Parental Bond), the fixed-damage moves
-  and Counter-like moves, and Pain Split.
+  and Counter-like moves, and Pain Split. And Reg M-D's: Special Order, Toxic
+  Boost doubling the power, Dragon Energy and Crush Grip, and Champions' Flash
+  Fire boost kept after Mega Evolving (`SideConditions.hasFlashFireBoost`: the
+  source computes it but has no checkbox for it yet, the oracle sets its
+  `isflashFireChamps`).
 - **Direct unit tests for every internal resolver** (`ImmunityChecker`,
   `TypeEffectivenessCalculator`, `Grounded`, `SpeedCalculator`,
   `StabResolver`, `BasePowerResolver`/`BasePowerMods`, `AttackStatResolver`/

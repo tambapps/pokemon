@@ -2663,5 +2663,37 @@
     "attacker": { "name": "Shuckle", "ability": "Sturdy", "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 26, "sp": 0 } },
     "defender": { "name": "Aggron", "ability": "Sturdy", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
     "move": "Tackle"
+  },
+  {
+    "id": "special-order-raises-sp-atk",
+    "attacker": { "name": "Mega Tatsugiri", "ability": "Special Order", "nature": "Modest", "item": "Tatsugirinite", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Draco Meteor"
+  },
+  {
+    "id": "dragon-energy-user-hp",
+    "attacker": { "name": "Regidrago", "ability": "Dragon's Maw", "nature": "Modest", "curHpFraction": 0.5, "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Dragon Energy"
+  },
+  {
+    "id": "crush-grip-target-hp",
+    "attacker": { "name": "Regigigas", "ability": "Slow Start", "nature": "Adamant", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "defender": { "name": "Toxapex", "ability": "Merciless", "nature": "Bold", "curHpFraction": 0.6, "statPoints": { "hp": 20, "at": 0, "df": 20, "sa": 0, "sd": 16, "sp": 6 } },
+    "move": "Crush Grip"
+  },
+  {
+    "id": "flash-fire-champions-boost-after-mega",
+    "attacker": { "name": "Mega Heatran", "ability": "Water Compaction", "nature": "Modest", "item": "Heatranite", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Jolly", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "field": { "isflashFireChamps": true },
+    "move": "Flamethrower"
+  },
+  {
+    "id": "flash-fire-champions-boost-not-twice",
+    "attacker": { "name": "Heatran", "ability": "Flash Fire", "abilityOn": true, "nature": "Modest", "statPoints": { "hp": 20, "at": 0, "df": 6, "sa": 20, "sd": 8, "sp": 12 } },
+    "defender": { "name": "Garchomp", "ability": "Rough Skin", "nature": "Jolly", "statPoints": { "hp": 20, "at": 20, "df": 8, "sa": 0, "sd": 8, "sp": 10 } },
+    "field": { "isflashFireChamps": true },
+    "move": "Flamethrower"
   }
 ]

@@ -36,6 +36,13 @@ internal object AttackStatMods {
       facts.attackerAbility(attacker.resolvedAbility)
       facts.weather(field.weather)
     }
+    // Champions' Flash Fire boost, kept after the ability is gone
+    if (field.attackerSide.hasFlashFireBoost && effectiveType == PokeType.FIRE &&
+      !(attacker.resolvedAbility == Ability.FLASH_FIRE && attacker.abilityIsActive)
+    ) {
+      mods.add(0x1800)
+      facts.hasFlashFireBoost = true
+    }
 
     val oneAndHalfMod = offensiveOneAndHalfMod(move, effectiveType, attacker, category)
     val solarPower = solarPowerMod(attacker, category, field)

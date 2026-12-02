@@ -117,6 +117,8 @@ object PokemonNormalizer {
       s.contains("-paldea") -> s.substringBefore("-paldea")
       // only Floette-Eternal can mega evolve, and it is a different pokemon than Floette (other stats)
       s == "floette-mega" -> "floette-eternal"
+      // Greninja with Battle Bond, which Mega Evolves into Greninja's Mega too
+      s == "greninja-bond" -> "greninja"
       s.endsWith("-mega") || s.contains("-mega-") -> s.substringBefore("-mega")
       else -> s
     }

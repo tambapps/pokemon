@@ -112,6 +112,8 @@ data class CalcFacts(
   val isPowerSpot: Boolean = false,
   val isBattery: Boolean = false,
   val isAllySteelySpirit: Boolean = false,
+  /** Champions' Flash Fire boost, see [com.tambapps.pokemon.champions.engine.SideConditions.hasFlashFireBoost] */
+  val hasFlashFireBoost: Boolean = false,
   val isCharged: Boolean = false,
   val moveBasePower: Double? = null,
   val moveType: PokeType? = null,
@@ -160,6 +162,7 @@ data class CalcFacts(
     if (isPowerSpot) append("Power Spot ")
     if (isBattery) append("Battery ")
     if (isAllySteelySpirit) append("Ally Steely Spirit ")
+    if (hasFlashFireBoost) append("Flash Fire Boost ")
     if (isCharged) append("Charged ")
     append(moveName.value).append(' ')
     val bp = moveBasePower?.let(::formatNumber)
