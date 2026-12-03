@@ -245,7 +245,7 @@ object DamageCalculator {
     facts: CalcFactsBuilder,
   ): Int {
     var damage = baseDamage
-    if (field.format != BattleFormat.SINGLES && isSpreadHit(move, attacker, field)) {
+    if (field.format != BattleFormat.SINGLES && isSpreadHit(move, attacker, defender, field)) {
       damage = pokeRound(damage * 0xC00, 0x1000)
       facts.isSpread = true
     }

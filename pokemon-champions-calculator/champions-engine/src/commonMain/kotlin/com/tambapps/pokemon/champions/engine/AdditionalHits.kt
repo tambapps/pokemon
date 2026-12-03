@@ -41,7 +41,7 @@ internal object AdditionalHits {
     val (attacker, defender, field) = battle
     val move = moveUse.move
     val isParentalBond = attacker.resolvedAbility == Ability.PARENTAL_BOND && move.hitCount == HitCount.Once &&
-      (field.format == BattleFormat.SINGLES || !isSpreadHit(move, attacker, field))
+      (field.format == BattleFormat.SINGLES || !isSpreadHit(move, attacker, defender, field))
     if (hits <= 1 && !isParentalBond) return listOf(first.result)
     val totalHits = if (isParentalBond) 2 else hits
 

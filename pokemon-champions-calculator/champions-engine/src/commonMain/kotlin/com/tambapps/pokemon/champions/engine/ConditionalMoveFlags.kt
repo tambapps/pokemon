@@ -12,9 +12,13 @@ internal fun makesContact(move: Move, attacker: BattlePokemon, effectiveCategory
   else -> move.makesContact
 }
 
-/** Whether the move hits every opponent, ported from checkConditionalSpread: Expanding Force does in Psychic Terrain. */
-internal fun isSpreadHit(move: Move, attacker: BattlePokemon, field: Battlefield): Boolean =
-  move.isSpread || (move.name.value == "Expanding Force" && field.terrain == Terrain.PSYCHIC && attacker.isAttackerGrounded(field))
+/**
+ * Whether the move hits every opponent, ported from checkConditionalSpread: Expanding Force does in Psychic Terrain. Not
+ * against a commanded Dondozo, hit alone (see [BattlePokemon.isCommanded])
+ */
+internal fun isSpreadHit(move: Move, attacker: BattlePokemon, defender: BattlePokemon, field: Battlefield): Boolean =
+  !defender.isCommanded &&
+    (move.isSpread || (move.name.value == "Expanding Force" && field.terrain == Terrain.PSYCHIC && attacker.isAttackerGrounded(field)))
 
 /**
  * Whether the move has priority this time, ported from checkConditionalPriority: Triage's healing moves, Grassy Glide in

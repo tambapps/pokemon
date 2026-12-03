@@ -41,6 +41,12 @@ data class BattlePokemon(
   /** True if this Pokemon used Glaive Rush on its last turn, making it take double damage until its next move. */
   val isVulnerableFromGlaiveRush: Boolean = false,
   /**
+   * True for a Dondozo commanded by a Tatsugiri. In Champions the Tatsugiri no longer counts as on the field, so a spread
+   * move targeting the Dondozo hits it alone: no spread reduction (found by players, not in the patch notes). Its own
+   * spread moves still hit both opponents. Not in the source calculator
+   */
+  val isCommanded: Boolean = false,
+  /**
    * When [status] is [Status.BADLY_POISONED], the toxic damage of the next end of turn in 16ths of the max HP (1 to 15,
    * 1 by default like the source calculator), increasing by 1 every turn. Ignored for any other status.
    */
